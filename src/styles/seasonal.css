@@ -370,3 +370,6 @@ header.sticky .seasonal-logo-accent--champagne,
     opacity: 0.18;
   }
 }
+.absolute.max-lg\:hidden.top-0.left-0.h-36.w-\[400px\].xl\:w-\[460px\].\32 xl\:w-\[520px\].bg-gradient-to-br.from-\[\#152a45\].via-\[\#1e4a72\].to-\[\#2a628f\].dark\:from-slate-900.dark\:via-slate-800.dark\:to-slate-700.flex.items-center.justify-center.z-90{
+  z-index: 999;
+}

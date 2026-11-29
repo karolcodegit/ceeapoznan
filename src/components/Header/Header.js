@@ -67,7 +67,7 @@ const Header = () => {
           Wystaje w dół poza prostokąt (h-28)
           ========================================================= */}
       <div
-        className="absolute max-lg:hidden top-0 left-0 h-36 w-[400px] xl:w-[460px] 2xl:w-[520px] bg-gradient-to-br from-[#152a45] via-[#1e4a72] to-[#2a628f] dark:from-slate-900 dark:via-slate-800 dark:to-slate-700 flex items-center justify-center z-50"
+        className="absolute max-lg:hidden top-0 left-0 h-36 w-[400px] xl:w-[460px] 2xl:w-[520px] bg-gradient-to-br from-[#152a45] via-[#1e4a72] to-[#2a628f] dark:from-slate-900 dark:via-slate-800 dark:to-slate-700 flex items-center justify-center z-90"
         style={{ clipPath: "polygon(0 0, 80% 0, 100% 100%, 0% 100%)" }}
       >
         <Link to="/" className="relative flex items-center p-1.5">
@@ -87,7 +87,7 @@ const Header = () => {
         {/* =========================================================
             DESKTOP (lg+) — tylko menu i CTA po prawej stronie
             ========================================================= */}
-        <div className="hidden lg:flex h-full w-full items-center">
+        <div className="hidden lg:flex h-full w-full items-center z-50">
           {/* Pusta kolumna o szerokości trapezu — zachowuje prawidłowy flow */}
           <div className="flex-shrink-0 w-[400px] xl:w-[460px] 2xl:w-[520px]" />
 
