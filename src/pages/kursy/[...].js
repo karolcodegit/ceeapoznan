@@ -13,6 +13,11 @@ import CourseProgram from "../../templates/CourseProgram"
 import FormRegister from "../../components/Form/FormRegister"
 import Seo from "../../components/seo"
 import CourseDetails from "../../components/CourseDetails/CourseDetails"
+import {
+  fadeUp,
+  staggerContainer as staggerBase,
+  withReducedMotion,
+} from "../../utils/motionVariants"
 
 function courseDocumentTitle(course, sub) {
   if (!course?.title) return null
@@ -21,11 +26,6 @@ function courseDocumentTitle(course, sub) {
   if (sub === "formularz-wyslany") return `Formularz wysłany | CEEA Poznań`
   return `${course.title} | CEEA Poznań`
 }
-import {
-  fadeUp,
-  staggerContainer as staggerBase,
-  withReducedMotion,
-} from "../../utils/motionVariants"
 
 const API_URL = process.env.GATSBY_REGISTER_ENDPOINT
 const BASE = "/kursy"
