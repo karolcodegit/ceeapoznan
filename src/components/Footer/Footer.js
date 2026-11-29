@@ -16,6 +16,7 @@ import CopyToClipboardWithNotification from "../CopyToClipboardWithNotification/
 import { slugify } from "../../utils/slugify"
 import { getYearFromDate } from "../../utils/getYearFromDate"
 import { SeasonalFooterOrnaments } from "../SeasonalTheme/SeasonalOverlays"
+import SeasonalLogoAccent from "../SeasonalTheme/SeasonalLogoAccent"
 
 // --- API ---
 
@@ -122,11 +123,14 @@ const Footer = () => {
             {/* Brand */}
             <div className="lg:col-span-4 lg:pr-10 border-b border-white/15 pb-8 mb-8 lg:border-0 lg:pb-0 lg:mb-0">
               <Link to="/" className="inline-flex items-center gap-3 mb-5">
-                <img
-                  className="h-9 w-auto object-contain"
-                  src={Logo}
-                  alt="CEEA - Ośrodek Poznański"
-                />
+                <span className="relative inline-flex">
+                  <img
+                    className="h-9 w-auto object-contain"
+                    src={Logo}
+                    alt="CEEA - Ośrodek Poznański"
+                  />
+                  <SeasonalLogoAccent size="md" />
+                </span>
               </Link>
               <p className="text-slate-100/90 text-sm leading-relaxed mb-6">
                 {company?.description}

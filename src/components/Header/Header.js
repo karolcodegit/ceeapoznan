@@ -61,6 +61,7 @@ const Header = () => {
 
   return (
     <header className="relative bg-gradient-to-r from-[#0a5566] via-[#127a86] to-[#1a6f88] h-28 shadow-sm shadow-slate-900/10 dark:bg-gradient-to-r dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 dark:shadow-slate-800/60 transition-colors duration-500 z-50">
+      <div className="seasonal-header-accent" aria-hidden="true" />
       {/* =========================================================
           TRAPEZ — osobny, wyższy div (h-36) z wyśrodkowanym logo
           Wystaje w dół poza prostokąt (h-28)

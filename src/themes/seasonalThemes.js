@@ -12,7 +12,7 @@ export const SEASONAL_THEMES = {
     label: "Świąteczna",
     short: "Boże Narodzenie",
     description:
-      "Śnieg w niebieskim pasie tytułu + czerwona czapka na logo.",
+      "Śnieg w pasie tytułu i na stronie głównej + czerwona czapka na C.",
     windowLabel: "1–26 grudnia",
     windows: [{ start: 1201, end: 1226 }],
     effect: "snow",
@@ -28,7 +28,7 @@ export const SEASONAL_THEMES = {
     label: "Sylwestrowa",
     short: "Sylwester",
     description:
-      "Fajerwerki w niebieskim pasie tytułu + kieliszek szampana przy logo.",
+      "Fajerwerki w pasie tytułu i na stronie głównej + szampan przy A.",
     windowLabel: "27 grudnia – 1 stycznia",
     windows: [
       { start: 1227, end: 1231 },
