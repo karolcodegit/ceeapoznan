@@ -296,6 +296,10 @@ const Footer = () => {
                   <Link to="/polityka-prywatnosci" className="text-slate-100/90 hover:text-white transition-colors">
                     Polityka prywatności
                   </Link>
+                  <span className="hidden sm:inline text-white/30">|</span>
+                  <Link to="/regulamin" className="text-slate-100/90 hover:text-white transition-colors">
+                    Regulamin
+                  </Link>
                 </span>
               </div>
 

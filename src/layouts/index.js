@@ -32,6 +32,7 @@ const MainLayout = ({ children }) => {
     normalizedPath === "/ksiazki" ||
     normalizedPath === "/archiwum_kursow" ||
     normalizedPath === "/polityka-prywatnosci" ||
+    normalizedPath === "/regulamin" ||
     normalizedPath === "/platnosc-status" ||
     normalizedPath === "/platnosc-test" ||
     normalizedPath === "/kursy" ||

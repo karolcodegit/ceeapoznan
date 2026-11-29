@@ -56,11 +56,12 @@ export const otherLinks = [
     description:
       "Zalecamy zapoznanie się z naszą polityką prywatności, aby dowiedzieć się, jak chronimy Twoje dane i zapewniamy Ci kontrolę nad nimi.",
   },
-  // {
-  //   title: "Regulamin",
-  //   to: "/regulamin/",
-  //   description: "Dowiedz się więcej o naszym uniwersytecie.",
-  // },
+  {
+    title: "Regulamin",
+    to: "/regulamin/",
+    description:
+      "Zasady korzystania ze strony ceea.org.pl — kursy, sklep z książkami i płatności.",
+  },
   {
     title: "Sitemap",
     to: "/sitemap-index.xml",
