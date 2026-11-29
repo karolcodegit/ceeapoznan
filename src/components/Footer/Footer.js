@@ -293,7 +293,7 @@ const Footer = () => {
                 </span>
                 <span className="hidden sm:inline text-white/30">|</span>
                 <span className="flex gap-5">
-                  <Link to="/sitemap-index.xml" className="text-slate-100/90 hover:text-white transition-colors">
+                  <Link to="/sitemap-0.xml" className="text-slate-100/90 hover:text-white transition-colors">
                     Sitemap
                   </Link>
                   <span className="hidden sm:inline text-white/30">|</span>
