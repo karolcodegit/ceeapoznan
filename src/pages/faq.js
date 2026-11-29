@@ -48,10 +48,7 @@ const Faq2 = () => {
         title="FAQ"
         subtitle="Częste pytania"
         description="Szybkie odpowiedzi na najczęściej zadawane pytania o kursy, zapisy i organizację szkoleń CEEA."
-        crumbs={[
-          { label: "Strona główna", to: "/" },
-          { label: "FAQ" },
-        ]}
+        crumbs={[{ label: "Strona główna", to: "/" }, { label: "FAQ" }]}
         actions={
           <Link
             to="/kontakt/"
@@ -85,17 +82,17 @@ const Faq2 = () => {
         )}
 
         {!loading && !error && (
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#002C7C] dark:text-sky-300">
                 Nie znalazłeś odpowiedzi?
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 Skontaktuj się z naszym działem obsługi — chętnie pomożemy.
               </p>
               <Link
                 to="/kontakt/"
-                className="mt-6 inline-flex rounded-full bg-[#002C7C] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0C6478] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] dark:bg-sky-600 dark:hover:bg-sky-500"
+                className="mt-5 inline-flex rounded-full bg-[#002C7C] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0C6478] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] dark:bg-sky-600 dark:hover:bg-sky-500"
               >
                 Przejdź do kontaktu
               </Link>
@@ -110,7 +107,7 @@ const Faq2 = () => {
                 <motion.div
                   key={index}
                   variants={fadeUp}
-                  className="break-words rounded-2xl border border-slate-200 bg-slate-50 px-2 sm:px-3 dark:border-slate-700 dark:bg-slate-900"
+                  className="break-words rounded-2xl border border-slate-200 bg-slate-50 px-3.5 sm:px-4 dark:border-slate-700 dark:bg-slate-900"
                 >
                   <FaqItem question={item.question} answer={item.answer} />
                 </motion.div>
