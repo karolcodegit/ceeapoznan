@@ -1,0 +1,36 @@
+# CEEA — Netlify redirects (kopiowane do public/ przy gatsby build)
+# Cele wyłącznie https://ceea.org.pl (bez http/www).
+# `!` = force: działa także gdy Gatsby wygenerował plik (np. /home2/).
+
+# Preview homepage v3
+/home2    https://ceea.org.pl/    301!
+/home2/   https://ceea.org.pl/    301!
+
+# Legacy kontakt
+/contact    https://ceea.org.pl/kontakt/    301!
+/contact/   https://ceea.org.pl/kontakt/    301!
+
+# Stare HTML / listing
+/kursy-ceea.html      https://ceea.org.pl/kursy/    301!
+/aktualnosci.html     https://ceea.org.pl/          301!
+
+# Legacy „kurs-nr-*” (GSC / stare .htaccess) → aktualne ścieżki z rokiem
+/kurs-nr-6-2024     https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kurs-nr-6-2024/    https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kurs-nr-5          https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5/         https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5-2023     https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5-2023/    https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-1-2024     https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+/kurs-nr-1-2024/    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+
+# Błędne cele ze starego .htaccess (literówki), gdyby były w indeksie
+/kursy/medycyna_okoooperacyjna    https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kursy/medycyna_okoooperacyjna/   https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu    https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu/   https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kursy/klatka_piersiowa_i_oddychanie_    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+/kursy/klatka_piersiowa_i_oddychanie_/   https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+
+# Spam referrer ?from=… → homepage (jak RewriteCond w .htaccess)
+/*    https://ceea.org.pl/    301!    Query=from=:from

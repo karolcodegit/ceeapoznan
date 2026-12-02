@@ -47,8 +47,8 @@ const Courses2 = () => {
     <div className="w-full bg-white dark:bg-slate-950 text-slate-900 dark:text-gray-100">
       <PageHeroV2
         title="Kursy"
-        subtitle="Regionalne Centrum CEEA w Poznaniu"
-        description="Aktualna oferta szkoleń dla lekarzy specjalistów oraz rezydentów anestezjologii i intensywnej terapii — w europejskim formacie CME."
+        subtitle="CEEA Poznań — od 1995"
+        description="Pierwszy ośrodek CEEA w Polsce. Aktualna oferta szkoleń dla specjalistów oraz rezydentów anestezjologii i intensywnej terapii — format CME."
         crumbs={[
           { label: "Strona główna", to: "/" },
           { label: "Kursy" },
@@ -74,10 +74,10 @@ const Courses2 = () => {
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* Statyczny lead SEO — zawsze w SSR (bez słowa „Loading/Ładowanie”). */}
         <p className="mb-8 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Regionalne Centrum CEEA w Poznaniu prowadzi certyfikowane kursy
-          anestezjologii i medycyny okołooperacyjnej w europejskim formacie CME.
-          Poniżej aktualna oferta szkoleń dla lekarzy specjalistów oraz
-          rezydentów.
+          Regionalne Centrum CEEA w Poznaniu — pierwszy ośrodek CEEA w Polsce
+          (od 1995) — prowadzi certyfikowane kursy anestezjologii i medycyny
+          okołooperacyjnej w europejskim formacie CME. Poniżej aktualna oferta
+          dla lekarzy specjalistów oraz rezydentów.
         </p>
 
         {courses === null && (
@@ -191,8 +191,8 @@ const Courses2 = () => {
 
 export const Head = ({ location }) => (
   <Seo
-    title="Kursy anestezjologii"
-    description="Aktualna oferta kursów CEEA Poznań dla anestezjologów i rezydentów — medycyna okołooperacyjna, neurologia, znieczulenie regionalne. Europejski format CME."
+    title="Kursy anestezjologii od 1995"
+    description="Kursy CEEA Poznań — pierwszy ośrodek CEEA w Polsce (od 1995). Medycyna okołooperacyjna, neurologia, znieczulenie regionalne. Europejski format CME dla specjalistów i rezydentów."
     pathname={location?.pathname || "/kursy/"}
   />
 )

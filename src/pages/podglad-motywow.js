@@ -104,5 +104,11 @@ const PodgladMotywow = () => {
   )
 }
 
-export const Head = () => <Seo title="Podgląd motywów sezonowych" />
+export const Head = ({ location }) => (
+  <Seo
+    title="Podgląd motywów sezonowych"
+    pathname={location?.pathname || "/podglad-motywow/"}
+    robots="noindex,nofollow"
+  />
+)
 export default PodgladMotywow

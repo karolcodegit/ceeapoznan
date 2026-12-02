@@ -41,9 +41,10 @@ const HeroParallax = ({
     return () => window.removeEventListener("mousemove", onMove)
   }, [reduceMotion])
 
-  // Dopóki dane niepewne — nie pokazuj fallbacku „nieaktywny”, tylko skeleton
+  // H1 brandowy zawsze w SSR (nie czeka na API). Kurs = uzupełnienie (h2).
+  const brandH1 = "CEEA Poznań – kursy anestezjologii od 1995"
   const showCourseUi = coursesReady && !!currentCourse
-  const title = showCourseUi
+  const courseHeading = showCourseUi
     ? currentCourse.title
     : coursesReady
       ? "Centrum Edukacji CEEA"
@@ -60,7 +61,8 @@ const HeroParallax = ({
       "Dołącz do najnowszej edycji naszego kursu CEEA i rozwijaj swoje kompetencje w nowoczesny, praktyczny sposób. Wiedza, doświadczenie i inspiracja w jednym miejscu."
     : coursesReady
       ? "Dołącz do najnowszej edycji naszego kursu CEEA i rozwijaj swoje kompetencje w nowoczesny, praktyczny sposób. Wiedza, doświadczenie i inspiracja w jednym miejscu."
-      : null
+      : "Pierwszy ośrodek CEEA w Polsce (Poznań, od 1995) — certyfikowane szkolenia dla anestezjologów i rezydentów."
+  const imageAlt = courseHeading || brandH1
 
   const courseImg =
     showCourseUi && currentCourse?.image_url
@@ -169,44 +171,68 @@ const HeroParallax = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            {!coursesReady ? (
-              <div className="space-y-4" aria-busy="true" aria-live="polite">
-                <div className="h-6 w-36 animate-pulse rounded-full bg-white/20" />
-                <div className="h-10 w-[92%] max-w-xl animate-pulse rounded-lg bg-white/15 sm:h-12" />
-                <div className="h-5 w-48 animate-pulse rounded bg-white/15" />
-                <div className="h-16 w-full max-w-xl animate-pulse rounded-lg bg-white/10" />
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <div className="h-12 w-44 animate-pulse rounded-full bg-white/20" />
-                  <div className="h-12 w-40 animate-pulse rounded-full bg-white/10" />
-                </div>
-              </div>
-            ) : (
-              <>
-                {currentCourse?.available && (
-                  <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#5ec4a8]/35 bg-[#0c6478]/55 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8EBD9] shadow-sm shadow-black/20 backdrop-blur-sm">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-[#5ec4a8]"
-                      aria-hidden="true"
-                    />
-                    Kurs już dostępny
-                  </span>
-                )}
+            {!coursesReady && (
+              <div
+                className="mb-4 h-6 w-36 animate-pulse rounded-full bg-white/20"
+                aria-busy="true"
+                aria-label="Ładowanie statusu kursu"
+              />
+            )}
+            {coursesReady && currentCourse?.available && (
+              <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#5ec4a8]/35 bg-[#0c6478]/55 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8EBD9] shadow-sm shadow-black/20 backdrop-blur-sm">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#5ec4a8]"
+                  aria-hidden="true"
+                />
+                Kurs już dostępny
+              </span>
+            )}
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold leading-[1.12] drop-shadow-lg">
-                  {title}
-                </h1>
-                {dateLabel && (
-                  <p className="mt-4 text-base sm:text-lg font-semibold text-sky-100/95">
-                    {dateLabel}
-                  </p>
-                )}
-                {description && (
-                  <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
-                    {description}
-                  </p>
-                )}
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold leading-[1.12] drop-shadow-lg">
+              {brandH1}
+            </h1>
+            {courseHeading && (
+              <h2 className="mt-3 text-xl sm:text-2xl font-bold leading-snug text-sky-100/95">
+                {courseHeading}
+              </h2>
+            )}
+            {!coursesReady && (
+              <div
+                className="mt-3 h-7 w-[70%] max-w-md animate-pulse rounded bg-white/15"
+                aria-hidden="true"
+              />
+            )}
+            {dateLabel && (
+              <p className="mt-4 text-base sm:text-lg font-semibold text-sky-100/95">
+                {dateLabel}
+              </p>
+            )}
+            {!coursesReady && (
+              <div
+                className="mt-4 h-5 w-48 animate-pulse rounded bg-white/15"
+                aria-hidden="true"
+              />
+            )}
+            {description && (
+              <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+                {description}
+              </p>
+            )}
 
-                <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
+              {!coursesReady ? (
+                <>
+                  <div
+                    className="h-12 w-44 animate-pulse rounded-full bg-white/20"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="h-12 w-40 animate-pulse rounded-full bg-white/10"
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                <>
                   {currentCourse?.available && (
                     <Link
                       to={websiteRegister}
@@ -236,9 +262,9 @@ const HeroParallax = ({
                   >
                     Przeglądaj książki
                   </Link>
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </motion.div>
 
           <motion.div
@@ -268,14 +294,14 @@ const HeroParallax = ({
                 {courseImg ? (
                   <img
                     src={courseImg}
-                    alt={title}
+                    alt={imageAlt}
                     className="aspect-[4/3] w-full object-cover max-lg:hidden"
                     loading="eager"
                   />
                 ) : fallback ? (
                   <GatsbyImage
                     image={fallback}
-                    alt={title}
+                    alt={imageAlt}
                     className="aspect-[4/3] w-full max-lg:hidden"
                     imgClassName="object-cover"
                   />

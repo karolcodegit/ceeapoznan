@@ -80,8 +80,8 @@ function Seo({
       <meta name="author" content={meta.author} />
       <meta name="robots" content={robots} />
 
-      {/* Canonical: zostawiamy też gatsby-plugin-canonical-urls — tu spójny og:url.
-          Unikamy drugiego <link rel="canonical"> — plugin emituje link. */}
+      {/* Jedno źródło canonical (bez gatsby-plugin-canonical-urls — unikamy /kursy/[...]). */}
+      <link rel="canonical" href={normalizedCanonical} />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content="website" />

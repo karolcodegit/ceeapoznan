@@ -12,9 +12,9 @@ require("dotenv").config({
  */
 module.exports = {
   siteMetadata: {
-    title: `CEEA Poznań – Kursy Anestezjologii i Medycyny Okołooperacyjnej`,
-    description: `CEEA Poznań – kursy i szkolenia dla anestezjologów od 1995 roku. Medycyna okołooperacyjna, neurologia, znieczulenie regionalne. Certyfikowane szkolenia stacjonarne. Zapisz się na kurs!`,
-    keywords: `kurs anestezjologii, szkolenia medyczne, medycyna okołooperacyjna, znieczulenie regionalne, CEEA Poznań, kursy dla lekarzy, anestezjologia`,
+    title: `CEEA Poznań – kursy anestezjologii od 1995`,
+    description: `CEEA Poznań – pierwszy ośrodek CEEA w Polsce (od 1995). Kursy anestezjologii i medycyny okołooperacyjnej dla specjalistów oraz rezydentów. Certyfikowane szkolenia CME.`,
+    keywords: `CEEA Poznań, pierwszy ośrodek CEEA w Polsce, kurs anestezjologii, medycyna okołooperacyjna, znieczulenie regionalne, kursy dla lekarzy, anestezjologia od 1995`,
     author: `Karol Znojkiewicz`,
     lang: `pl`,
     locale: `pl_PL`,
@@ -45,15 +45,13 @@ module.exports = {
         web: [
           {
             name: `Montserrat`,
-            file: `https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;500;600;700;800;900&display=swap`,
+            // Bez 100 — nieużywane; 400–900 pokrywa UI (w tym font-black).
+            file: `https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap`,
           },
           {
-            name: `Roboto`,
-            file: `https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap`,
-          },
-          {
+            // Tylko hero brand mark (CEEA) — nie body.
             name: `Syne`,
-            file: `https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap`,
+            file: `https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap`,
           },
         ],
       },
@@ -85,6 +83,8 @@ module.exports = {
           `/graphql/`,
           `/home2`,
           `/home2/`,
+          `/podglad-motywow`,
+          `/podglad-motywow/`,
           `/platnosc-test`,
           `/platnosc-test/`,
           `/platnosc-status`,
@@ -111,6 +111,7 @@ module.exports = {
               path.startsWith("/koszyk") ||
               path.startsWith("/platnosc-") ||
               path.startsWith("/home2") ||
+              path.startsWith("/podglad-motywow") ||
               path.startsWith("/kontakt/wyslano") ||
               path.startsWith("/dev-404") ||
               path === "/404" ||
@@ -171,6 +172,8 @@ module.exports = {
               `/graphql/`,
               `/platnosc-test/`,
               `/koszyk/`,
+              `/home2/`,
+              `/podglad-motywow/`,
               `/kursy/*/rejestracja/`,
               `/kursy/*/formularz-wyslany/`,
             ],
@@ -200,7 +203,7 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `CEEA Poznań – Kursy Anestezjologii i Medycyny Okołooperacyjnej`,
+        name: `CEEA Poznań – kursy anestezjologii od 1995`,
         short_name: `CEEA Poznań`,
         start_url: `/`,
         background_color: `#ffffff`,
@@ -208,13 +211,6 @@ module.exports = {
         display: `minimal-ui`,
         icon: `src/assets/images/Icon-logo.png`,
         crossOrigin: `use-credentials`,
-      },
-    },
-    {
-      resolve: `gatsby-plugin-canonical-urls`,
-      options: {
-        siteUrl: `https://ceea.org.pl`,
-        stripQueryString: true,
       },
     },
     {

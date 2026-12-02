@@ -165,9 +165,10 @@ const AboutUs2 = () => {
               variants={fadeInUp}
               className="mt-5 text-base sm:text-lg leading-relaxed text-white/90"
             >
-              Ośrodek Poznański CEEA od 1995 roku organizuje kursy dla lekarzy
-              specjalistów oraz rezydentów anestezjologii i intensywnej terapii —
-              w europejskim formacie kształcenia ustawicznego powiązanym z ESAIC.
+              Pierwszy ośrodek CEEA w Polsce — Ośrodek Poznański od 1995 roku
+              organizuje kursy dla lekarzy specjalistów oraz rezydentów
+              anestezjologii i intensywnej terapii w europejskim formacie
+              kształcenia ustawicznego powiązanym z ESAIC.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -366,8 +367,8 @@ const AboutUs2 = () => {
 
 export const Head = ({ location }) => (
   <Seo
-    title="O nas – Regionalne Centrum CEEA"
-    description="Ośrodek Poznański CEEA od 1995 roku — pierwszy ośrodek CEEA w Polsce. Historia FEEA→CEEA, fundacja, dyrekcja i kursy powiązane z ESAIC w Poznaniu."
+    title="O nas – pierwszy ośrodek CEEA w Polsce"
+    description="CEEA Poznań — pierwszy ośrodek CEEA w Polsce, od 1995 roku. Historia FEEA→CEEA, fundacja, dyrekcja i kursy ESAIC w Regionalnym Centrum CEEA w Poznaniu."
     pathname={location?.pathname || "/o-nas/"}
   />
 )

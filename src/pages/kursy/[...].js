@@ -18,14 +18,12 @@ import {
   staggerContainer as staggerBase,
   withReducedMotion,
 } from "../../utils/motionVariants"
-
-function courseDocumentTitle(course, sub) {
-  if (!course?.title) return null
-  if (sub === "szczegoly") return `${course.title} — szczegóły | CEEA Poznań`
-  if (sub === "rejestracja") return `Rejestracja — ${course.title} | CEEA Poznań`
-  if (sub === "formularz-wyslany") return `Formularz wysłany | CEEA Poznań`
-  return `${course.title} | CEEA Poznań`
-}
+import {
+  courseDocumentTitle,
+  courseSeoDescription,
+  resolveCourseSeo,
+  syncCourseSeoDom,
+} from "../../utils/courseSeo"
 
 const API_URL = process.env.GATSBY_REGISTER_ENDPOINT
 const BASE = "/kursy"
@@ -103,9 +101,14 @@ const CourseClient2 = ({ location }) => {
 
   useEffect(() => {
     if (!course?.title || typeof document === "undefined") return
-    const next = courseDocumentTitle(course, sub)
-    if (next) document.title = next
-  }, [course, sub])
+    const nextTitle = courseDocumentTitle(course, sub)
+    const nextDesc = courseSeoDescription(course.title, sub)
+    syncCourseSeoDom({
+      title: nextTitle,
+      description: nextDesc,
+      pathname: location.pathname,
+    })
+  }, [course, sub, location.pathname])
 
   if (course === undefined) {
     return (
@@ -455,19 +458,18 @@ const CourseClient2 = ({ location }) => {
   )
 }
 
-export const Head = ({ location }) => {
-  const path = location?.pathname || "/kursy/"
-  const isPrivate = /\/(rejestracja|formularz-wyslany)\/?$/i.test(path)
+export const Head = ({ location, pageContext }) => {
+  const seo = resolveCourseSeo({
+    pathname: location?.pathname,
+    pageContext,
+  })
   return (
     <Seo
-      title={isPrivate ? "Rejestracja na kurs" : "Kurs CEEA Poznań"}
-      description={
-        isPrivate
-          ? "Formularz zapisu na kurs Regionalnego Centrum CEEA w Poznaniu."
-          : "Kurs anestezjologii Regionalnego Centrum CEEA w Poznaniu — program, terminy i zapisy dla lekarzy specjalistów oraz rezydentów."
-      }
-      pathname={path}
-      robots={isPrivate ? "noindex,nofollow" : "index,follow"}
+      title={seo.title}
+      description={seo.description}
+      pathname={seo.path}
+      absoluteTitle={seo.absoluteTitle}
+      robots={seo.robots}
     />
   )
 }

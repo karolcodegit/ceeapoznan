@@ -6,7 +6,10 @@ require("dotenv").config({
   override: false,
 })
 const { slugify } = require("./src/utils/slugify")
-const { writeCourseSitemapPaths } = require("./src/utils/courseSitemap")
+const {
+  writeCourseSitemapPaths,
+  getCourseSitemapEntries,
+} = require("./src/utils/courseSitemap")
 
 function getYearFromDate(date) {
   if (!date) return "brak-roku"
@@ -23,8 +26,7 @@ exports.onCreateWebpackConfig = ({ actions }) => {
 }
 
 /**
- * Pobierz kursy z API przy starcie builda → URL-e do sitemap
- * (strony kursów nadal CSR przez [...], ale crawler dostaje realne loc).
+ * Pobierz kursy z API przy starcie builda → URL-e do sitemap + createPages SEO.
  */
 exports.onPreBootstrap = async () => {
   const endpoint = (process.env.GATSBY_REGISTER_ENDPOINT || "")
@@ -41,7 +43,7 @@ exports.onPreBootstrap = async () => {
     if (!res.ok) throw new Error(`courses HTTP ${res.status}`)
     const json = await res.json()
     const courses = Array.isArray(json?.courses) ? json.courses : []
-    const paths = []
+    const entries = []
     const seen = new Set()
 
     for (const course of courses) {
@@ -53,14 +55,55 @@ exports.onPreBootstrap = async () => {
       const base = `/kursy/${y}/${slug}/`
       if (seen.has(base)) continue
       seen.add(base)
-      paths.push(base)
-      paths.push(`/kursy/${y}/${slug}/szczegoly/`)
+      entries.push({
+        path: base,
+        title: course.title,
+        slug,
+        year: String(y),
+        sub: "",
+      })
+      entries.push({
+        path: `${base}szczegoly/`,
+        title: course.title,
+        slug,
+        year: String(y),
+        sub: "szczegoly",
+      })
     }
 
-    writeCourseSitemapPaths(paths)
-    console.log(`[ceea-seo] sitemap course paths: ${paths.length}`)
+    writeCourseSitemapPaths(entries)
+    console.log(`[ceea-seo] sitemap course paths: ${entries.length}`)
   } catch (err) {
     console.warn(`[ceea-seo] course fetch for sitemap failed: ${err.message}`)
     writeCourseSitemapPaths([])
+  }
+}
+
+/**
+ * Osobny HTML per URL kursu → poprawny canonical + unikalne title/description w Head
+ * (catch-all [... ] zostaje fallbackiem CSR dla nieznanych / prywatnych ścieżek).
+ */
+exports.createPages = async ({ actions }) => {
+  const { createPage } = actions
+  const component = require.resolve("./src/pages/kursy/[...].js")
+  const entries = getCourseSitemapEntries()
+
+  for (const entry of entries) {
+    if (!entry?.path) continue
+    createPage({
+      path: entry.path,
+      component,
+      context: {
+        courseTitle: entry.title || "",
+        courseSub: entry.sub || "",
+        coursePath: entry.path,
+        courseSlug: entry.slug || "",
+        courseYear: entry.year || "",
+      },
+    })
+  }
+
+  if (entries.length) {
+    console.log(`[ceea-seo] createPages course URLs: ${entries.length}`)
   }
 }

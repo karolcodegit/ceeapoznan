@@ -450,8 +450,8 @@ export const query = graphql`
 
 export const Head = ({ location }) => (
   <Seo
-    title="CEEA Poznań – Kursy Anestezjologii i Medycyny Okołooperacyjnej"
-    description="CEEA Poznań – Regionalne Centrum CEEA od 1995 roku. Kursy anestezjologii i medycyny okołooperacyjnej dla lekarzy specjalistów oraz rezydentów. Certyfikowane szkolenia CME."
+    title="CEEA Poznań – kursy anestezjologii od 1995"
+    description="CEEA Poznań – pierwszy ośrodek CEEA w Polsce (od 1995). Kursy anestezjologii i medycyny okołooperacyjnej dla lekarzy specjalistów oraz rezydentów. Certyfikowane szkolenia CME."
     pathname={location?.pathname || "/"}
     absoluteTitle
     jsonLd={[
@@ -460,7 +460,12 @@ export const Head = ({ location }) => (
         "@type": "Organization",
         "@id": "https://ceea.org.pl/#organization",
         name: "CEEA – Centrum Edukacji w Anestezjologii",
-        alternateName: ["CEEA Poznań", "Regionalne Centrum CEEA w Poznaniu"],
+        alternateName: [
+          "CEEA Poznań",
+          "Regionalne Centrum CEEA w Poznaniu",
+          "pierwszy ośrodek CEEA w Polsce",
+        ],
+        foundingDate: "1995",
         url: "https://ceea.org.pl/",
         logo: "https://ceea.org.pl/icons/icon-512x512.png",
         address: {

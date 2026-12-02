@@ -1,14 +1,35 @@
-# Preview URL homepage v3 → index
-/home2   /   301
-/home2/  /   301
+# Canonical redirects: static/_redirects (→ public/_redirects) + netlify.toml
+# Ten plik w root jest zapasem; Netlify publish = public/ z Gatsby.
 
-# @netlify/plugin-gatsby redirects start
-/api/* /.netlify/functions/__api 200
-# @netlify/plugin-gatsby redirects end
-## Created with gatsby-plugin-netlify
+# Preview homepage v3
+/home2    https://ceea.org.pl/    301!
+/home2/   https://ceea.org.pl/    301!
 
-# @netlify/plugin-gatsby redirects start
-# gatsby-adapter-netlify start
+# Legacy kontakt
+/contact    https://ceea.org.pl/kontakt/    301!
+/contact/   https://ceea.org.pl/kontakt/    301!
 
+# Stare HTML / listing
+/kursy-ceea.html      https://ceea.org.pl/kursy/    301!
+/aktualnosci.html     https://ceea.org.pl/          301!
 
-# gatsby-adapter-netlify end
+# Legacy „kurs-nr-*”
+/kurs-nr-6-2024     https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kurs-nr-6-2024/    https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kurs-nr-5          https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5/         https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5-2023     https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-5-2023/    https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kurs-nr-1-2024     https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+/kurs-nr-1-2024/    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+
+# Literówki ze starego .htaccess
+/kursy/medycyna_okoooperacyjna    https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kursy/medycyna_okoooperacyjna/   https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/    301!
+/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu    https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu/   https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/    301!
+/kursy/klatka_piersiowa_i_oddychanie_    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+/kursy/klatka_piersiowa_i_oddychanie_/   https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
+
+# Spam ?from=
+/*    https://ceea.org.pl/    301!    Query=from=:from

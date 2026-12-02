@@ -1,7 +1,7 @@
 {
   "name": "ceeasite",
   "private": true,
-  "description": "CEEA Poznań – Kursy Anestezjologii i Medycyny Okołooperacyjnej",
+  "description": "CEEA Poznań – kursy anestezjologii od 1995",
   "version": "2.1.1",
   "author": "Karol Znojkiewicz",
   "dependencies": {

@@ -1,2 +1,134 @@
 [build]
   command = "npm ci && gatsby build --no-uglify"
+  publish = "public"
+
+# SEO krok 2 — 301 legacy → wyłącznie https://ceea.org.pl
+# force=true: nadpisuje wygenerowane strony Gatsby (np. /home2/)
+
+[[redirects]]
+  from = "/home2"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home2/"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "https://ceea.org.pl/kontakt/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/"
+  to = "https://ceea.org.pl/kontakt/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy-ceea.html"
+  to = "https://ceea.org.pl/kursy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/aktualnosci.html"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-6-2024"
+  to = "https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-6-2024/"
+  to = "https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-5"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-5/"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-5-2023"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-5-2023/"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-1-2024"
+  to = "https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kurs-nr-1-2024/"
+  to = "https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/medycyna_okoooperacyjna"
+  to = "https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/medycyna_okoooperacyjna/"
+  to = "https://ceea.org.pl/kursy/2024/medycyna_okolooperacyjna/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/neurologia_znieczulenie_regionalne_i_terapia_blu/"
+  to = "https://ceea.org.pl/kursy/2023/neurologia_znieczulenie_regionalne_i_terapia_bolu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/klatka_piersiowa_i_oddychanie_"
+  to = "https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/klatka_piersiowa_i_oddychanie_/"
+  to = "https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/"
+  status = 301
+  force = true
+
+# Spam referrer ?from= (jak .htaccess RewriteCond)
+[[redirects]]
+  from = "/*"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+  query = { from = ":from" }

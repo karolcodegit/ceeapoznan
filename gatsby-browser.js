@@ -7,35 +7,7 @@ import "react-toastify/dist/ReactToastify.css"
 import MaintenanceGate from "./src/components/MaintenanceGate";
 
 
-export const onClientEntry = () => {
-  if (typeof window !== "undefined") {
-    // InPost widget
-    const link = document.createElement("link")
-    link.rel = "stylesheet"
-    link.href = "https://geowidget.inpost.pl/inpost-geowidget.css"
-    document.head.appendChild(link)
-
-    const inpostScript = document.createElement("script")
-    inpostScript.src = "https://geowidget.inpost.pl/inpost-geowidget.js"
-    inpostScript.defer = true
-    document.body.appendChild(inpostScript)
-
-    // // CEEA Feedback Widget
-    // window.CEEA_FEEDBACK_CONFIG = {
-    //   supabaseUrl: 'https://kdksdqfnfqoauphpippu.supabase.co',
-    //   edgeFunctionUrl: 'https://kdksdqfnfqoauphpippu.supabase.co/functions/v1/feedback-submit',
-    //   anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtka3NkcWZuZnFvYXVwaHBpcHB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2ODcxMTcsImV4cCI6MjEwNDI2MzExN30.4gBxpq2yqvVf6O4spB8V7c1xiHEhxSz5oy2j0hHXsdg',
-    //   source: 'website',
-    //   position: 'bottom-right',
-    //   primaryColor: '#0ea5e9',
-    // };
-
-    //const feedbackScript = document.createElement("script")
-    //feedbackScript.src = '/ceea-feedback-widget.js'
-    //feedbackScript.defer = true
-    //document.body.appendChild(feedbackScript)
-  }
-}
+// InPost GeoWidget: on-demand w ParcelLockerMap (nie przy starcie całej witryny).
 
 const track = path => {
   try {
