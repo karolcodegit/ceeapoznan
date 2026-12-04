@@ -483,6 +483,17 @@ export const Head = ({ location }) => (
         inLanguage: "pl-PL",
         publisher: { "@id": "https://ceea.org.pl/#organization" },
       },
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "@id": "https://ceea.org.pl/#ceea-courses",
+        name: "Kursy anestezjologii CEEA Poznań",
+        description:
+          "Certyfikowane kursy anestezjologii i medycyny okołooperacyjnej Regionalnego Centrum CEEA w Poznaniu — pierwszy ośrodek CEEA w Polsce (od 1995).",
+        url: "https://ceea.org.pl/kursy/",
+        provider: { "@id": "https://ceea.org.pl/#organization" },
+        inLanguage: "pl-PL",
+      },
     ]}
   />
 )

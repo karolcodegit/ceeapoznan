@@ -148,6 +148,32 @@ function syncCourseSeoDom({ title, description, pathname }) {
   }
 }
 
+/** JSON-LD Course dla stron kursów (publicznych). */
+function buildCourseJsonLd({ title, path, description } = {}) {
+  if (!title || isPrivateCoursePath(path || "")) return null
+  const url =
+    path === "/" || !path
+      ? `${SITE}/kursy/`
+      : `${SITE}${normalizeCoursePathname(path)}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: title,
+    description:
+      description ||
+      courseSeoDescription(title, detectCourseSub(path || "")),
+    url,
+    provider: {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "CEEA Poznań – Regionalne Centrum CEEA",
+      url: `${SITE}/`,
+    },
+    inLanguage: "pl-PL",
+    isAccessibleForFree: false,
+  }
+}
+
 module.exports = {
   SITE,
   isGatsbySplatPath,
@@ -159,4 +185,5 @@ module.exports = {
   courseSeoDescription,
   resolveCourseSeo,
   syncCourseSeoDom,
+  buildCourseJsonLd,
 }

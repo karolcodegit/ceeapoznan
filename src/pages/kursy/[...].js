@@ -23,6 +23,7 @@ import {
   courseSeoDescription,
   resolveCourseSeo,
   syncCourseSeoDom,
+  buildCourseJsonLd,
 } from "../../utils/courseSeo"
 
 const API_URL = process.env.GATSBY_REGISTER_ENDPOINT
@@ -463,6 +464,14 @@ export const Head = ({ location, pageContext }) => {
     pathname: location?.pathname,
     pageContext,
   })
+  const courseLd =
+    seo.robots === "index,follow"
+      ? buildCourseJsonLd({
+          title: pageContext?.courseTitle || seo.title?.replace(/\s*\|\s*CEEA Poznań$/, ""),
+          path: seo.path,
+          description: seo.description,
+        })
+      : null
   return (
     <Seo
       title={seo.title}
@@ -470,6 +479,7 @@ export const Head = ({ location, pageContext }) => {
       pathname={seo.path}
       absoluteTitle={seo.absoluteTitle}
       robots={seo.robots}
+      jsonLd={courseLd || undefined}
     />
   )
 }

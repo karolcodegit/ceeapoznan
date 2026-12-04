@@ -41,14 +41,13 @@ const HeroParallax = ({
     return () => window.removeEventListener("mousemove", onMove)
   }, [reduceMotion])
 
-  // H1 brandowy zawsze w SSR (nie czeka na API). Kurs = uzupełnienie (h2).
-  const brandH1 = "CEEA Poznań – kursy anestezjologii od 1995"
+  // H1 = temat kursu (nie brand). SSR: sensowny temat kursowy od razu w HTML.
   const showCourseUi = coursesReady && !!currentCourse
-  const courseHeading = showCourseUi
+  const heroH1 = showCourseUi
     ? currentCourse.title
     : coursesReady
       ? "Centrum Edukacji CEEA"
-      : null
+      : "Kurs anestezjologii i medycyny okołooperacyjnej"
   const dateLabel = showCourseUi
     ? currentCourse.date_label
       ? `Data kursu: ${currentCourse.date_label}`
@@ -62,7 +61,7 @@ const HeroParallax = ({
     : coursesReady
       ? "Dołącz do najnowszej edycji naszego kursu CEEA i rozwijaj swoje kompetencje w nowoczesny, praktyczny sposób. Wiedza, doświadczenie i inspiracja w jednym miejscu."
       : "Pierwszy ośrodek CEEA w Polsce (Poznań, od 1995) — certyfikowane szkolenia dla anestezjologów i rezydentów."
-  const imageAlt = courseHeading || brandH1
+  const imageAlt = heroH1
 
   const courseImg =
     showCourseUi && currentCourse?.image_url
@@ -189,19 +188,8 @@ const HeroParallax = ({
             )}
 
             <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold leading-[1.12] drop-shadow-lg">
-              {brandH1}
+              {heroH1}
             </h1>
-            {courseHeading && (
-              <h2 className="mt-3 text-xl sm:text-2xl font-bold leading-snug text-sky-100/95">
-                {courseHeading}
-              </h2>
-            )}
-            {!coursesReady && (
-              <div
-                className="mt-3 h-7 w-[70%] max-w-md animate-pulse rounded bg-white/15"
-                aria-hidden="true"
-              />
-            )}
             {dateLabel && (
               <p className="mt-4 text-base sm:text-lg font-semibold text-sky-100/95">
                 {dateLabel}
