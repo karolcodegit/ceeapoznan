@@ -31,5 +31,10 @@
 /kursy/klatka_piersiowa_i_oddychanie_    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 /kursy/klatka_piersiowa_i_oddychanie_/   https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 
-# Spam ?from=
-/*    https://ceea.org.pl/    301!    Query=from=:from
+# Spam ?from= (trailing ? = strip query w Netlify)
+/*    https://ceea.org.pl/?    301!    Query=from=:from
+
+/feed     https://ceea.org.pl/    301!
+/feed/    https://ceea.org.pl/    301!
+/playground     https://ceea.org.pl/    301!
+/playground/    https://ceea.org.pl/    301!

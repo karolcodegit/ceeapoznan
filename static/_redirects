@@ -32,5 +32,11 @@
 /kursy/klatka_piersiowa_i_oddychanie_    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 /kursy/klatka_piersiowa_i_oddychanie_/   https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 
-# Spam referrer ?from=… → homepage (jak RewriteCond w .htaccess)
-/*    https://ceea.org.pl/    301!    Query=from=:from
+# Spam referrer ?from=… → homepage bez query (trailing ? = strip params w Netlify)
+/*    https://ceea.org.pl/?    301!    Query=from=:from
+
+# Martwy feed / stary playground → kanoniczna strona główna
+/feed     https://ceea.org.pl/    301!
+/feed/    https://ceea.org.pl/    301!
+/playground     https://ceea.org.pl/    301!
+/playground/    https://ceea.org.pl/    301!

@@ -11,6 +11,8 @@ require("dotenv").config({
  * @type {import('gatsby').GatsbyConfig}
  */
 module.exports = {
+  // Jedna kanoniczna forma URL (ze /) — bez soft-duplikatów /kursy vs /kursy/
+  trailingSlash: `always`,
   siteMetadata: {
     title: `CEEA Poznań – kursy anestezjologii od 1995`,
     description: `CEEA Poznań – pierwszy ośrodek CEEA w Polsce (od 1995). Kursy anestezjologii i medycyny okołooperacyjnej dla specjalistów oraz rezydentów. Certyfikowane szkolenia CME.`,
@@ -121,14 +123,25 @@ module.exports = {
           const fromSite = allPages
             .filter(page => !junk(page.path))
             .map(page => ({ ...page }))
-          const extras = coursePaths.map(path => ({
-            path,
-            pageContext: {
-              changefreq: `weekly`,
-              priority: 0.8,
-            },
-          }))
-          return [...fromSite, ...extras]
+          // createPages już wstawia kursy do allSitePage — extras tylko uzupełniają
+          // brakujące + nadpisują priority; bez dedupe sitemap miał podwójne URL-e kursów.
+          const byPath = new Map()
+          for (const page of fromSite) {
+            byPath.set(page.path, page)
+          }
+          for (const path of coursePaths) {
+            const prev = byPath.get(path) || { path }
+            byPath.set(path, {
+              ...prev,
+              path,
+              pageContext: {
+                ...(prev.pageContext || {}),
+                changefreq: `weekly`,
+                priority: 0.8,
+              },
+            })
+          }
+          return [...byPath.values()]
         },
         serialize: ({ path, pageContext }) => {
           let priority = pageContext?.priority
@@ -157,22 +170,16 @@ module.exports = {
           {
             userAgent: `*`,
             allow: `/`,
+            // Legacy z 301 w _redirects: NIE Disallow — Google ma zobaczyć redirect
+            // (czyści „Blocked by robots”, zostaje poprawne „Page with redirect”).
             disallow: [
-              `/kurs-nr-6-2024/`,
-              `/kurs-nr-1-2024/`,
-              `/kurs-nr-5-2023/`,
-              `/kurs-nr-5/`,
-              `/aktualnosci.html`,
-              `/kursy-ceea.html`,
               `/*?from=xiaodiaomao.com`,
               `/*?from=www.xiaodiaomao.com`,
               `/*?from=192.168.1.19:9090`,
-              `/feed/`,
-              `/contact/`,
               `/graphql/`,
               `/platnosc-test/`,
+              `/platnosc-status/`,
               `/koszyk/`,
-              `/home2/`,
               `/podglad-motywow/`,
               `/kursy/*/rejestracja/`,
               `/kursy/*/formularz-wyslany/`,

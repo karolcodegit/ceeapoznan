@@ -125,10 +125,34 @@
   status = 301
   force = true
 
-# Spam referrer ?from= (jak .htaccess RewriteCond)
+# Spam referrer ?from= — trailing ? usuwa query (inaczej 301 na ten sam URL z ?from=)
 [[redirects]]
   from = "/*"
-  to = "https://ceea.org.pl/"
+  to = "https://ceea.org.pl/?"
   status = 301
   force = true
   query = { from = ":from" }
+
+[[redirects]]
+  from = "/feed"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed/"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/playground"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/playground/"
+  to = "https://ceea.org.pl/"
+  status = 301
+  force = true
