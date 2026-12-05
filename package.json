@@ -38,7 +38,7 @@
     "gatsby-transformer-sharp": "^5.12.0",
     "graphql-request": "^7.1.2",
     "hamburger-react": "^2.5.1",
-    "http-proxy-middleware": "^2.0.6",
+    "http-proxy-middleware": "2.0.12",
     "netlify-cli": "^18.0.1",
     "react": "^18.3.1",
     "react-copy-to-clipboard": "^5.1.0",
@@ -61,6 +61,9 @@
     "postcss": "^8.4.47",
     "prettier": "^2.8.8",
     "tailwindcss": "^3.4.14"
+  },
+  "overrides": {
+    "http-proxy-middleware": "2.0.12"
   },
   "keywords": [
     "gatsby"
