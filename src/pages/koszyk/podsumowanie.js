@@ -5,6 +5,11 @@ import CheckoutShellV2 from "../../components/CheckoutShellV2/CheckoutShellV2"
 import Form from "../../components/Form/Form"
 import Button from "../../components/Button/Button"
 import PaymentMethodSelector from "../../components/PaymentMethodSelector/PaymentMethodSelector"
+import CheckoutSummaryAside, {
+  SummaryRow,
+  shopWidgetShell,
+  shopWidgetWhite,
+} from "../../components/CheckoutSummaryAside/CheckoutSummaryAside"
 import { updateField } from "../../store/checkout/checkoutSlice"
 import {
   selectItems,
@@ -21,13 +26,6 @@ import BookCover from "../../components/Book/BookCover"
 import Seo from "../../components/seo"
 
 const TPAY_ENABLED = process.env.GATSBY_TPAY_ENABLED === "true"
-
-const Row = ({ label, children }) => (
-  <div className="flex justify-between gap-4 border-b border-slate-100 py-2 text-slate-900 last:border-0 dark:border-slate-700 dark:text-slate-100">
-    <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>
-    <span className="text-right text-sm font-medium">{children || "—"}</span>
-  </div>
-)
 
 const Podsumowanie2 = () => {
   const dispatch = useDispatch()
@@ -105,7 +103,7 @@ const Podsumowanie2 = () => {
             onSubmitOverride={handleSubmitOverride}
             addToButton="float-right"
           >
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <section className={`${shopWidgetShell} ${shopWidgetWhite} p-6`}>
               <h2 className="pb-4 text-lg font-bold text-[#002C7C] dark:text-sky-300">
                 Produkty
               </h2>
@@ -136,42 +134,42 @@ const Podsumowanie2 = () => {
               ))}
             </section>
 
-            <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <section className={`mt-6 ${shopWidgetShell} ${shopWidgetWhite} p-6`}>
               <h2 className="pb-2 text-lg font-bold text-[#002C7C] dark:text-sky-300">
                 Dane i dostawa
               </h2>
-              <Row label="Imię i nazwisko">
+              <SummaryRow label="Imię i nazwisko">
                 {customer.firstName} {customer.lastName}
-              </Row>
-              <Row label="Email">{customer.email}</Row>
-              <Row label="Telefon">{customer.phone}</Row>
-              <Row label="Dostawa">
+              </SummaryRow>
+              <SummaryRow label="Email">{customer.email}</SummaryRow>
+              <SummaryRow label="Telefon">{customer.phone}</SummaryRow>
+              <SummaryRow label="Dostawa">
                 {delivery.method === "paczkomat"
                   ? "Paczkomat InPost"
                   : "Kurier InPost"}
-              </Row>
+              </SummaryRow>
               {delivery.method === "paczkomat" && delivery.locker && (
                 <>
-                  <Row label="Paczkomat">
+                  <SummaryRow label="Paczkomat">
                     {delivery.locker.name} ({delivery.locker.code})
-                  </Row>
-                  <Row label="Adres paczkomatu">
+                  </SummaryRow>
+                  <SummaryRow label="Adres paczkomatu">
                     {delivery.locker.address?.street}{" "}
                     {delivery.locker.address?.building_number},{" "}
                     {delivery.locker.address?.post_code}{" "}
                     {delivery.locker.address?.city}
-                  </Row>
+                  </SummaryRow>
                 </>
               )}
               {delivery.method === "courier" && (
-                <Row label="Adres">
+                <SummaryRow label="Adres">
                   {delivery.address?.street}, {delivery.address?.postcode}{" "}
                   {delivery.address?.city}
-                </Row>
+                </SummaryRow>
               )}
             </section>
 
-            <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <section className={`mt-6 ${shopWidgetShell} ${shopWidgetWhite} p-6`}>
               <PaymentMethodSelector
                 name="paymentMethod"
                 value={paymentMethod}
@@ -188,29 +186,13 @@ const Podsumowanie2 = () => {
           </Form>
         </div>
 
-        <aside className="w-full rounded-3xl border border-slate-200 bg-[#F7F4EF] p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 xl:sticky xl:top-24 xl:w-96">
-          <h2 className="pb-4 text-lg font-bold text-[#002C7C] dark:text-sky-300">
-            Podsumowanie
-          </h2>
-          <Row label="Produkty">{subtotal.toFixed(2)} zł</Row>
-          <Row label="Dostawa">{deliveryCost.toFixed(2)} zł</Row>
-          {fee > 0 && (
-            <Row label="Opłata obsługi płatności online">
-              {fee.toFixed(2)} zł
-            </Row>
-          )}
-          <div className="mt-2 flex justify-between border-t border-slate-300 pt-4 dark:border-slate-600">
-            <span className="font-semibold">Razem</span>
-            <span className="font-bold">{grandTotal.toFixed(2)} zł</span>
-          </div>
-          <Button
-            variant="back"
-            className="mt-6 w-full"
-            onClick={() => navigate("/koszyk/dostawa")}
-          >
-            Wstecz do dostawy
-          </Button>
-        </aside>
+        <CheckoutSummaryAside
+          subtotal={subtotal}
+          deliveryCost={deliveryCost}
+          fee={fee}
+          grandTotal={grandTotal}
+          onBack={() => navigate("/koszyk/dostawa")}
+        />
       </div>
     </CheckoutShellV2>
   )

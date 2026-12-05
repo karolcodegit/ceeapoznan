@@ -13,6 +13,10 @@ import FormField from "../Form/FormField/FormField"
 import { handleNotificationSubmit } from "../../utils/handlerNotificationSubmit"
 import { updateBookInfo } from "../../store/notificationBook/notificationSlice"
 import { selectBookById } from "../../store/notificationBook/notificationBook"
+import {
+  shopWidgetShell,
+  shopWidgetWhite,
+} from "../CheckoutSummaryAside/CheckoutSummaryAside"
 
 const API_ENDPOINT =
   "https://notificationbook-559160331745.us-central1.run.app"
@@ -161,7 +165,9 @@ const DeliveryInfo = ({
         className={`${className} mx-auto w-full max-w-sm md:mx-0 md:sticky md:top-24`}
       >
         {/* Mobile / tablet (< md): cena → CTA poniżej → dostawa rozwijana */}
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 md:hidden">
+        <div
+          className={`${shopWidgetShell} ${shopWidgetWhite} md:hidden`}
+        >
           <div className="space-y-3 p-3.5">
             {priceBlock}
             {available ? addToCartButton : notifyToggle}
@@ -202,7 +208,9 @@ const DeliveryInfo = ({
         </div>
 
         {/* Desktop (md+): cena → CTA poniżej → dostawa zawsze widoczna */}
-        <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 md:block">
+        <div
+          className={`hidden overflow-hidden ${shopWidgetShell} ${shopWidgetWhite} md:block`}
+        >
           <div className="space-y-4 border-b border-slate-100 px-4 py-5 dark:border-slate-700">
             {priceBlock}
             {available ? addToCartButton : null}

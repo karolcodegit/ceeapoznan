@@ -5,6 +5,12 @@ import { motion, useReducedMotion } from "framer-motion"
 import PageHeroV2 from "../../components/PageHeroV2/PageHeroV2"
 import Seo from "../../components/seo"
 import {
+  SummaryRow,
+  shopWidgetCream,
+  shopWidgetShell,
+  shopWidgetWhite,
+} from "../../components/CheckoutSummaryAside/CheckoutSummaryAside"
+import {
   fadeUpSoft,
   staggerContainer,
   withReducedMotion,
@@ -12,15 +18,6 @@ import {
 } from "../../utils/motionVariants"
 
 const API = process.env.GATSBY_REGISTER_ENDPOINT
-
-const Row = ({ label, children }) => (
-  <div className="flex justify-between gap-4 border-b border-slate-100 py-2.5 text-slate-900 last:border-0 dark:border-slate-700 dark:text-slate-100">
-    <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>
-    <span className="text-right text-sm font-semibold text-[#002C7C] dark:text-sky-200">
-      {children || "—"}
-    </span>
-  </div>
-)
 
 const SuccessCheck = ({ reduceMotion }) => {
   const circle = reduceMotion
@@ -146,7 +143,7 @@ const Wyslane2 = ({ location }) => {
         >
           <motion.div
             variants={body}
-            className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-8"
+            className={`${shopWidgetShell} ${shopWidgetWhite} p-6 text-center sm:p-8`}
           >
             <SuccessCheck reduceMotion={reduceMotion} />
             <h2 className="mt-5 text-xl font-bold text-[#002C7C] dark:text-sky-300 sm:text-2xl">
@@ -163,7 +160,7 @@ const Wyslane2 = ({ location }) => {
           {order ? (
             <motion.aside
               variants={body}
-              className="rounded-3xl border border-slate-200 bg-[#F7F4EF] p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+              className={`${shopWidgetShell} ${shopWidgetCream} p-5 sm:p-6`}
             >
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Numer zamówienia
@@ -172,19 +169,19 @@ const Wyslane2 = ({ location }) => {
                 {order}
               </p>
               <div className="mt-4 space-y-0">
-                <Row label="Status">
+                <SummaryRow label="Status">
                   {isOnline ? "Opłacone online" : "Oczekuje na przelew"}
-                </Row>
-                <Row label="Płatność">
+                </SummaryRow>
+                <SummaryRow label="Płatność">
                   {isOnline ? "Tpay (BLIK / karta / przelew)" : "Przelew tradycyjny"}
-                </Row>
+                </SummaryRow>
               </div>
             </motion.aside>
           ) : null}
 
           <motion.div
             variants={body}
-            className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-7"
+            className={`${shopWidgetShell} ${shopWidgetWhite} p-6 sm:p-7`}
           >
             <h3 className="text-lg font-bold text-[#002C7C] dark:text-sky-300">
               Co dalej?
@@ -204,7 +201,7 @@ const Wyslane2 = ({ location }) => {
           {!isOnline && bankAccount ? (
             <motion.div
               variants={body}
-              className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-7"
+              className={`${shopWidgetShell} ${shopWidgetWhite} p-6 sm:p-7`}
             >
               <h3 className="text-lg font-bold text-[#002C7C] dark:text-sky-300">
                 Dane do przelewu
