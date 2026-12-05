@@ -59,7 +59,13 @@ export const handleOrderSubmit = async ({
     return
   }
 
-  store.dispatch(setLastOrder({ number: orderNumber, method: payload.paymentMethod }))
+  store.dispatch(
+    setLastOrder({
+      number: orderNumber,
+      method: payload.paymentMethod,
+      email: selectCustomer(s).email || "",
+    })
+  )
 
   // tpay → bramka (po powrocie: /koszyk/wyslane?metoda=tpay)
   if (json.transactionUrl) {

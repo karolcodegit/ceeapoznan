@@ -36,7 +36,7 @@ export const initialState = {
     locker: { A: 20.99, B: 23.99, C: 25.99 },
   },
 
-  lastOrder: null, // { number, method }
+    lastOrder: null, // { number, method, email } — kept after reset for /koszyk/wyslane
 }
 
 // zapis ze ścieżką "address.street" / zwykły
@@ -95,12 +95,18 @@ const checkoutSlice = createSlice({
       state.lastOrder = payload
     },
     resetCheckout(state) {
+      // Zachowaj lastOrder — strona /koszyk/wyslane czyta numer, metodę i e-mail.
+      const keptLastOrder = state.lastOrder
       state.items = []
+      state.firstName = initialState.firstName
+      state.lastName = initialState.lastName
+      state.email = initialState.email
+      state.phone = initialState.phone
       state.deliveryMethod = initialState.deliveryMethod
       state.address = { ...initialState.address }
       state.locker = null
       state.paymentMethod = initialState.paymentMethod
-      state.lastOrder = null
+      state.lastOrder = keptLastOrder
       // faktura też wraca do zera
       state.wantInvoice = initialState.wantInvoice
       state.invoiceName = initialState.invoiceName
