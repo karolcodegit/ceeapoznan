@@ -10,6 +10,9 @@ const {
   writeCourseSitemapPaths,
   getCourseSitemapEntries,
 } = require("./src/utils/courseSitemap")
+const {
+  writeHomeCoursesSnapshot,
+} = require("./src/utils/homeCoursesSnapshot")
 
 function getYearFromDate(date) {
   if (!date) return "brak-roku"
@@ -26,7 +29,8 @@ exports.onCreateWebpackConfig = ({ actions }) => {
 }
 
 /**
- * Pobierz kursy z API przy starcie builda → URL-e do sitemap + createPages SEO.
+ * Pobierz kursy z API przy starcie builda →
+ * sitemap + createPages SEO + snapshot home (first paint bez flasha).
  */
 exports.onPreBootstrap = async () => {
   const endpoint = (process.env.GATSBY_REGISTER_ENDPOINT || "")
@@ -35,11 +39,14 @@ exports.onPreBootstrap = async () => {
   if (!endpoint) {
     console.warn("[ceea-seo] GATSBY_REGISTER_ENDPOINT missing — empty course sitemap")
     writeCourseSitemapPaths([])
+    writeHomeCoursesSnapshot({ courses: [] })
     return
   }
 
+  const baseUrl = endpoint.replace(/\/$/, "")
+
   try {
-    const res = await fetch(`${endpoint.replace(/\/$/, "")}/courses`)
+    const res = await fetch(`${baseUrl}/courses`)
     if (!res.ok) throw new Error(`courses HTTP ${res.status}`)
     const json = await res.json()
     const courses = Array.isArray(json?.courses) ? json.courses : []
@@ -76,6 +83,18 @@ exports.onPreBootstrap = async () => {
   } catch (err) {
     console.warn(`[ceea-seo] course fetch for sitemap failed: ${err.message}`)
     writeCourseSitemapPaths([])
+  }
+
+  try {
+    const homeRes = await fetch(`${baseUrl}/courses?scope=home`)
+    if (!homeRes.ok) throw new Error(`courses?scope=home HTTP ${homeRes.status}`)
+    const homeJson = await homeRes.json()
+    const homeCourses = Array.isArray(homeJson?.courses) ? homeJson.courses : []
+    writeHomeCoursesSnapshot({ courses: homeCourses })
+    console.log(`[ceea-seo] home courses snapshot: ${homeCourses.length}`)
+  } catch (err) {
+    console.warn(`[ceea-seo] home snapshot failed: ${err.message}`)
+    writeHomeCoursesSnapshot({ courses: [] })
   }
 }
 

@@ -448,7 +448,9 @@ const CourseClient2 = ({ location }) => {
           <SideInfoPanel
             money={course.price}
             points={course.points}
-            available={course.available}
+            available={
+              typeof course.available === "boolean" ? course.available : null
+            }
             nameCourse={course.title}
             date={course.date_label}
             basePath={BASE}

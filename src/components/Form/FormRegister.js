@@ -324,7 +324,7 @@ const FormRegister = ({
           money={total}
           paymentFee={paymentFee}
           time={availableCourse?.courseDuration}
-          available={availableCourse ? "Dostępny" : "Niedostępny"}
+          available={availableCourse ? true : false}
         />
       </div>
     </div>

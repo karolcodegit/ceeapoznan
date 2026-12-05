@@ -132,7 +132,28 @@ const IndexPage = ({ data }) => {
             >
               Nadchodzące kursy i szkolenia
             </motion.h2>
-            {futureCourses.length === 0 ? (
+            {!coursesReady ? (
+              <div
+                className="mx-auto grid max-w-xl grid-cols-1 gap-8 md:max-w-none md:grid-cols-2 lg:grid-cols-3"
+                aria-busy="true"
+                aria-label="Ładowanie nadchodzących kursów"
+              >
+                {[0, 1, 2].map(i => (
+                  <div
+                    key={i}
+                    className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left dark:border-slate-700 dark:bg-slate-800"
+                  >
+                    <div className="h-52 w-full animate-pulse bg-slate-200 dark:bg-slate-700 sm:h-56" />
+                    <div className="space-y-3 p-5 sm:p-6">
+                      <div className="h-6 w-4/5 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                      <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
+                      <div className="h-4 w-1/2 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
+                      <div className="h-4 w-3/5 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : futureCourses.length === 0 ? (
               <div className="mx-auto max-w-md">
                 <Link
                   to="/kursy/"

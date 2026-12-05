@@ -41,13 +41,13 @@ const HeroParallax = ({
     return () => window.removeEventListener("mousemove", onMove)
   }, [reduceMotion])
 
-  // H1 = temat kursu (nie brand). SSR: sensowny temat kursowy od razu w HTML.
+  // H1 = temat kursu (nie brand). Do ready — tylko skeleton (nie wygląda jak „nieaktywny”).
   const showCourseUi = coursesReady && !!currentCourse
   const heroH1 = showCourseUi
     ? currentCourse.title
     : coursesReady
       ? "Centrum Edukacji CEEA"
-      : "Kurs anestezjologii i medycyny okołooperacyjnej"
+      : null
   const dateLabel = showCourseUi
     ? currentCourse.date_label
       ? `Data kursu: ${currentCourse.date_label}`
@@ -60,8 +60,8 @@ const HeroParallax = ({
       "Dołącz do najnowszej edycji naszego kursu CEEA i rozwijaj swoje kompetencje w nowoczesny, praktyczny sposób. Wiedza, doświadczenie i inspiracja w jednym miejscu."
     : coursesReady
       ? "Dołącz do najnowszej edycji naszego kursu CEEA i rozwijaj swoje kompetencje w nowoczesny, praktyczny sposób. Wiedza, doświadczenie i inspiracja w jednym miejscu."
-      : "Pierwszy ośrodek CEEA w Polsce (Poznań, od 1995) — certyfikowane szkolenia dla anestezjologów i rezydentów."
-  const imageAlt = heroH1
+      : null
+  const imageAlt = heroH1 || "Kurs CEEA Poznań"
 
   const courseImg =
     showCourseUi && currentCourse?.image_url
@@ -187,9 +187,23 @@ const HeroParallax = ({
               </span>
             )}
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold leading-[1.12] drop-shadow-lg">
-              {heroH1}
-            </h1>
+            {!coursesReady ? (
+              <div
+                className="space-y-3"
+                aria-busy="true"
+                aria-label="Ładowanie tematu kursu"
+              >
+                <div className="h-10 w-[min(100%,22rem)] animate-pulse rounded-lg bg-white/25 sm:h-12 lg:h-14" />
+                <div className="h-10 w-[min(100%,16rem)] animate-pulse rounded-lg bg-white/15 sm:h-12 lg:h-14" />
+                <span className="sr-only">
+                  Kurs anestezjologii i medycyny okołooperacyjnej
+                </span>
+              </div>
+            ) : (
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold leading-[1.12] drop-shadow-lg">
+                {heroH1}
+              </h1>
+            )}
             {dateLabel && (
               <p className="mt-4 text-base sm:text-lg font-semibold text-sky-100/95">
                 {dateLabel}
@@ -201,10 +215,18 @@ const HeroParallax = ({
                 aria-hidden="true"
               />
             )}
-            {description && (
-              <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
-                {description}
-              </p>
+            {!coursesReady ? (
+              <div className="mt-4 max-w-xl space-y-2" aria-hidden="true">
+                <div className="h-4 w-full animate-pulse rounded bg-white/15" />
+                <div className="h-4 w-[92%] animate-pulse rounded bg-white/12" />
+                <div className="h-4 w-[78%] animate-pulse rounded bg-white/10" />
+              </div>
+            ) : (
+              description && (
+                <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+                  {description}
+                </p>
+              )
             )}
 
             <div className="mt-8 flex flex-wrap gap-3">

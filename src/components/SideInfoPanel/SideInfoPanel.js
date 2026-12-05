@@ -58,23 +58,33 @@ const SideInfoPanel = ({
         </span>
       </div>
 
-      {/* Sekcja status zapisów */}
+      {/* Sekcja status zapisów — null/undefined = loading (nigdy czerwone „niedostępne”) */}
       <div
         className="border-t border-gray-200 p-4 md:p-6 dark:border-slate-700
         flex flex-col items-center justify-center
         bg-white dark:bg-slate-800/50 transition-colors duration-300"
       >
-        <span
-          className={`font-bold text-center text-lg px-3 py-2 md:text-xl md:px-4 rounded-lg shadow-md transition-all duration-300 transform ${
-            available
-              ? "bg-green-500 text-white dark:bg-green-700 dark:shadow-green-900/50"
-              : "bg-red-500 text-white dark:bg-red-700 dark:shadow-red-900/50"
-          } ${available ? "animate-pulse" : ""}`}
-        >
-          Zapisy {available ? "dostępne" : "niedostępne"}
-        </span>
+        {available == null ? (
+          <span
+            className="font-bold text-center text-lg px-3 py-2 md:text-xl md:px-4 rounded-lg bg-slate-200 text-slate-600 dark:bg-slate-600 dark:text-slate-200 animate-pulse"
+            aria-busy="true"
+            aria-label="Ładowanie statusu zapisów"
+          >
+            Ładowanie statusu…
+          </span>
+        ) : (
+          <span
+            className={`font-bold text-center text-lg px-3 py-2 md:text-xl md:px-4 rounded-lg shadow-md transition-all duration-300 transform ${
+              available
+                ? "bg-green-500 text-white dark:bg-green-700 dark:shadow-green-900/50 animate-pulse"
+                : "bg-red-500 text-white dark:bg-red-700 dark:shadow-red-900/50"
+            }`}
+          >
+            Zapisy {available ? "dostępne" : "niedostępne"}
+          </span>
+        )}
 
-        {available && !rejestraction && (
+        {available === true && !rejestraction && (
           <Button
             href={`${basePath}/${getYearFromDate(date)}/${slugify(
               nameCourse

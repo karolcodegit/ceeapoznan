@@ -1,0 +1,19 @@
+{
+  "courses": [
+    {
+      "course_id": "b7dmvub2So-sflkzrZadCQ",
+      "title": "Neurologia, znieczulenie regionalne i terapia bólu",
+      "available": true,
+      "is_next": true,
+      "date_label": "6-8.05.2027",
+      "start_date": "2027-05-06",
+      "home_description": "Blokady nerwów obwodowych, leczenie bólu ostrego i przewlekłego, postępowanie w urazach czaszkowo-mózgowych i wiele innych ciekawych tematów w praktyce lekarza anestezjologa",
+      "info_description": "Będziemy mieli zaszczyt gościć Państwa na kolejnej 6 edycji kursu CEEA, który odbędzie się w Poznaniu w hotelu ILONN. \r\n\r\nIlonn Hotel to inspirująca przestrzeń dla biznesu oraz Gości szukających wytchnienia i odpoczynku. 77 pokoi zaaranżowanych z najwyższą dbałością o detale i komfort Gości, w pełni multimedialne sale konferencyjne z możliwością ich łączenia, strefa relaksu z sauną, transport premium do dyspozycji Gości oraz najwyższy poziom obsługi. \r\n\r\nAtutem Ilonn Hotel jest jego lokalizacja – z dala od wielkomiejskiego zgiełku, jednak na tyle blisko, aby w kilkanaście minut znaleźć się w centrum Poznania.",
+      "image_url": "https://res.cloudinary.com/dqhtlxmxy/image/upload/v1791914685/ceea-materialy/zrlqxao50l6s0cl1eby8.jpg",
+      "course_number": 5,
+      "language": "pl",
+      "is_online": false
+    }
+  ],
+  "generatedAt": "2026-12-05T07:56:11.382Z"
+}
