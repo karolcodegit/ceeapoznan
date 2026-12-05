@@ -32,6 +32,14 @@ function normalizeCoursePathname(pathname = "/kursy/") {
   return path.replace(/\/?$/, "/")
 }
 
+/** Publiczna strona kursu (bez /szczegoly|/rejestracja|/formularz-wyslany). */
+function parentCoursePath(pathname = "") {
+  return normalizeCoursePathname(pathname).replace(
+    /(szczegoly|rejestracja|formularz-wyslany)\/$/i,
+    ""
+  )
+}
+
 function humanizeSlug(slug) {
   if (!slug) return null
   const s = String(slug).replace(/_/g, " ").trim()
@@ -72,14 +80,17 @@ function courseSeoDescription(courseTitle, sub = "") {
 function resolveCourseSeo({ pathname, pageContext } = {}) {
   const ctxPath = pageContext?.coursePath
   const rawPath = pathname || ctxPath || "/kursy/"
+  // SSR shell splat `/kursy/[...]/ bez pageContext — nie indeksować fallbacku
+  const splatFallback = isGatsbySplatPath(rawPath) && !ctxPath
   const path = normalizeCoursePathname(
     isGatsbySplatPath(rawPath) && ctxPath ? ctxPath : rawPath
   )
   const sub =
     pageContext?.courseSub ||
     detectCourseSub(path) ||
+    detectCourseSub(ctxPath || "") ||
     ""
-  const privatePath = isPrivateCoursePath(path)
+  const privatePath = isPrivateCoursePath(path) || isPrivateCoursePath(ctxPath || "")
 
   const ctxTitle = pageContext?.courseTitle
   const slug = path.split("/").filter(Boolean)[2] || ""
@@ -102,15 +113,20 @@ function resolveCourseSeo({ pathname, pageContext } = {}) {
       : "Kurs anestezjologii Regionalnego Centrum CEEA w Poznaniu — program, terminy i zapisy dla lekarzy specjalistów oraz rezydentów."
   }
 
+  // /szczegoly/ i trasy transakcyjne → canonical na publiczną stronę kursu
+  const canonicalPath =
+    sub === "szczegoly" || privatePath ? parentCoursePath(path) : path
+
   return {
-    path,
+    path: canonicalPath,
     sub,
     title,
     description,
     absoluteTitle,
-    robots: privatePath ? "noindex,nofollow" : "index,follow",
+    robots:
+      privatePath || splatFallback ? "noindex,nofollow" : "index,follow",
     canonicalHref:
-      path === "/" ? `${SITE}/` : `${SITE}${path}`,
+      canonicalPath === "/" ? `${SITE}/` : `${SITE}${canonicalPath}`,
   }
 }
 
@@ -119,8 +135,8 @@ function resolveCourseSeo({ pathname, pageContext } = {}) {
  */
 function syncCourseSeoDom({ title, description, pathname }) {
   if (typeof document === "undefined") return
-  const path = normalizeCoursePathname(pathname)
-  const href = path === "/" ? `${SITE}/` : `${SITE}${path}`
+  const seo = resolveCourseSeo({ pathname })
+  const href = seo.canonicalHref
 
   if (title) document.title = title
 
@@ -131,6 +147,7 @@ function syncCourseSeoDom({ title, description, pathname }) {
   }
 
   setMeta('meta[name="description"]', "content", description)
+  setMeta('meta[name="robots"]', "content", seo.robots)
   setMeta('meta[property="og:title"]', "content", title)
   setMeta('meta[property="og:description"]', "content", description)
   setMeta('meta[property="og:url"]', "content", href)
@@ -180,6 +197,7 @@ module.exports = {
   detectCourseSub,
   isPrivateCoursePath,
   normalizeCoursePathname,
+  parentCoursePath,
   humanizeSlug,
   courseDocumentTitle,
   courseSeoDescription,

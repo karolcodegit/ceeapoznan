@@ -116,6 +116,9 @@ module.exports = {
               path.startsWith("/podglad-motywow") ||
               path.startsWith("/kontakt/wyslano") ||
               path.startsWith("/dev-404") ||
+              path.includes("/szczegoly") ||
+              path.includes("/rejestracja") ||
+              path.includes("/formularz-wyslany") ||
               path === "/404" ||
               path === "/404.html"
             )

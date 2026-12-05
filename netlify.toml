@@ -125,6 +125,30 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/kursy/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo"
+  to = "https://ceea.org.pl/kursy/2025/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/"
+  to = "https://ceea.org.pl/kursy/2025/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/[...]"
+  to = "https://ceea.org.pl/kursy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kursy/[...]/"
+  to = "https://ceea.org.pl/kursy/"
+  status = 301
+  force = true
+
 # Spam referrer ?from= — trailing ? usuwa query (inaczej 301 na ten sam URL z ?from=)
 [[redirects]]
   from = "/*"

@@ -32,6 +32,14 @@
 /kursy/klatka_piersiowa_i_oddychanie_    https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 /kursy/klatka_piersiowa_i_oddychanie_/   https://ceea.org.pl/kursy/2024/klatka_piersiowa_i_oddychanie/    301!
 
+# Legacy bez roku (GSC) → aktualna edycja
+/kursy/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo    https://ceea.org.pl/kursy/2025/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/    301!
+/kursy/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/   https://ceea.org.pl/kursy/2025/intensywna_terapia_medycyna_ratunkowa_i_krwiolecznictwo/    301!
+
+# Literalny placeholder Gatsby w URL (soft-200 / możliwy wpis GSC jako […])
+/kursy/[...]    https://ceea.org.pl/kursy/    301!
+/kursy/[...]/   https://ceea.org.pl/kursy/    301!
+
 # Spam referrer ?from=… → homepage bez query (trailing ? = strip params w Netlify)
 /*    https://ceea.org.pl/?    301!    Query=from=:from
 

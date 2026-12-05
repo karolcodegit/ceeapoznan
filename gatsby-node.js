@@ -76,6 +76,14 @@ exports.onPreBootstrap = async () => {
         year: String(y),
         sub: "szczegoly",
       })
+      // SSR noindex dla formularza (nie trafia do sitemapy — filtr w gatsby-config)
+      entries.push({
+        path: `${base}rejestracja/`,
+        title: course.title,
+        slug,
+        year: String(y),
+        sub: "rejestracja",
+      })
     }
 
     writeCourseSitemapPaths(entries)
