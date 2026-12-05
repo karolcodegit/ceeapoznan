@@ -133,6 +133,8 @@ module.exports = {
             byPath.set(page.path, page)
           }
           for (const path of coursePaths) {
+            // createPages trzyma też /szczegoly|/rejestracja — nie wrzucaj ich do sitemapy
+            if (junk(path)) continue
             const prev = byPath.get(path) || { path }
             byPath.set(path, {
               ...prev,
