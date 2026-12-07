@@ -4,7 +4,6 @@ import Form from "../components/Form/Form"
 import DeliveryInfo from "../components/DeliveryInfo/DeliveryInfo"
 import Title from "../components/Title/Title"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
-import { saveAirableOrderBook } from "../../utils/airtable-order"
 import QuantitySelector from "../components/QuantitySelector/QuantitySelector"
 import { generateOrderNumber } from "../../utils/generateOrderNumber"
 
@@ -78,8 +77,7 @@ const OrderBook = ({ data }) => {
     })
   }
   const successMessage = "Zamówienie zostało złożone"
-  const apiEndpoint =
-    "https://us-central1-ceea-poznan-426120.cloudfunctions.net/sengrid-order"
+  const apiEndpoint = `${(process.env.GATSBY_FORMS_API_BASE || "").replace(/\/$/, "")}/.netlify/functions/submit-order`
 
   const imageData = getImage(book.image.gatsbyImageData)
   
@@ -168,7 +166,6 @@ const OrderBook = ({ data }) => {
                 formRef={formRef}
                 maxLength={2000}
                 isRegisterForm={true}
-                saveToAirtable={saveAirableOrderBook}
                 successMessage={successMessage}
                 apiEndpoint={apiEndpoint}
                 book={book}

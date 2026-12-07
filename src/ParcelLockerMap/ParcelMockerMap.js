@@ -2,13 +2,70 @@ import React, { useEffect, useRef, useState } from "react"
 import Title from "../components/Title/Title"
 import Button from "../components/Button/Button"
 
+const INPOST_CSS = "https://geowidget.inpost.pl/inpost-geowidget.css"
+const INPOST_JS = "https://geowidget.inpost.pl/inpost-geowidget.js"
+
+const loadInPostAssets = () =>
+  new Promise((resolve, reject) => {
+    if (typeof window === "undefined") {
+      resolve()
+      return
+    }
+
+    if (!document.querySelector(`link[href="${INPOST_CSS}"]`)) {
+      const link = document.createElement("link")
+      link.rel = "stylesheet"
+      link.href = INPOST_CSS
+      document.head.appendChild(link)
+    }
+
+    const existingScript = document.querySelector(`script[src="${INPOST_JS}"]`)
+    if (window.customElements?.get("inpost-geowidget")) {
+      resolve()
+      return
+    }
+
+    if (existingScript) {
+      existingScript.addEventListener("load", () => resolve(), { once: true })
+      existingScript.addEventListener("error", reject, { once: true })
+      return
+    }
+
+    const script = document.createElement("script")
+    script.src = INPOST_JS
+    script.defer = true
+    script.onload = () => resolve()
+    script.onerror = reject
+    document.body.appendChild(script)
+  })
+
 const ParcelLockerMap = ({ setForm }) => {
   const geowidgetContainerRef = useRef(null);
   const [isGeoWidgetVisible, setIsGeoWidgetVisible] = useState(true);
   const [isButtonVisible, setIsButtonVisible] = useState(false); // Dodajemy stan do ukrywania/wyświetlania przycisku
 
   useEffect(() => {
-    if (isGeoWidgetVisible && geowidgetContainerRef.current) {
+    let cancelled = false
+
+    const mountWidget = async () => {
+      if (!isGeoWidgetVisible || !geowidgetContainerRef.current) {
+        if (!isGeoWidgetVisible && geowidgetContainerRef.current) {
+          geowidgetContainerRef.current.innerHTML = ""
+        }
+        return
+      }
+
+      try {
+        await loadInPostAssets()
+      } catch (error) {
+        console.error("Failed to load InPost GeoWidget:", error)
+        return
+      }
+
+      if (cancelled || !geowidgetContainerRef.current) {
+        return
+      }
+
       const geowidget = document.createElement("inpost-geowidget");
       geowidget.setAttribute("token", process.env.GATSBY_INPOST_API);
       geowidget.setAttribute("language", "pl");
@@ -39,12 +96,13 @@ const ParcelLockerMap = ({ setForm }) => {
           setIsButtonVisible(true); // Ustawienie widoczności przycisku
         });
       });
-    } else if (!isGeoWidgetVisible && geowidgetContainerRef.current) {
-      // Usuwanie widgetu po ukryciu
-      geowidgetContainerRef.current.innerHTML = "";
     }
 
-    //console.log("geowidgetContainerRef:", geowidgetContainerRef.current);
+    mountWidget()
+
+    return () => {
+      cancelled = true
+    }
   }, [isGeoWidgetVisible, setForm]);
 
   return (

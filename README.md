@@ -22,9 +22,13 @@ Projekt został zrealizowany przy użyciu następujących technologii:
 - **React.js**: Do dynamicznego renderowania komponentów.
 - **Tailwind CSS**: Framework CSS do stylizacji komponentów.
 - **GraphQL**: Do zarządzania danymi w aplikacji.
-- **Netlify**: Hosting statyczny z obsługą Continuous Deployment (alternatywnie FTP na serwerze).
-- **Airtable API**: Do zarządzania danymi i formularzami zamówień.
-- **SendGrid**: Do wysyłania powiadomień e-mail.
+- **Netlify**: Hosting / serverless functions (form + Airtable proxies); FTP deploy also used for static `public/`.
+- **Airtable API**: Do zarządzania danymi i formularzami zamówień (server-side only via Netlify functions).
+- **SendGrid**: Do wysyłania powiadomień e-mail (via Cloud Functions, proxied server-side).
+
+## **Environment variables**
+
+See `.env.example`. Privileged tokens must **not** use the `GATSBY_` prefix (those are inlined into the browser bundle). Public keys only: `GATSBY_SITE_URL`, `GATSBY_INPOST_API`, optional `GATSBY_FORMS_API_BASE`. After deploying the Netlify proxies, **rotate** previous Airtable / API / DatoCMS tokens that may have shipped in older client builds.
 
 ---
 

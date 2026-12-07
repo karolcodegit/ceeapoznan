@@ -3,7 +3,6 @@ import { useStaticQuery, graphql } from "gatsby"
 import Title from "../Title/Title"
 import SideInfoPanel from "../SideInfoPanel/SideInfoPanel"
 import Form from "./Form"
-import { saveToAirtable } from "../../../utils/airtable"
 
 const FormRegister = () => {
   const data = useStaticQuery(graphql`
@@ -281,15 +280,8 @@ const FormRegister = () => {
     },
   ]
 
-  // const emailjsConfig = {
-  //   serviceId: "service_r6jzpbd",
-  //   templateId: "template_1mhvytc",
-  //   userId: "sUtJzifkBSdcRbC_M",
-  // }
-
   const successMessage = "Zapisano na kurs!"
-  const apiEndpoint =
-    "https://us-central1-ceea-poznan-426120.cloudfunctions.net/sendgrid"
+  const apiEndpoint = `${(process.env.GATSBY_FORMS_API_BASE || "").replace(/\/$/, "")}/.netlify/functions/submit-register`
 
     const total = oplatyDodatkowe.reduce((sum, item) => {
       return form[item.name] ? sum + item.price : sum;
@@ -352,7 +344,6 @@ const FormRegister = () => {
       initialFormState={initialFormState}
       formRef={formRef}
       isRegisterForm={true}
-      saveToAirtable={saveToAirtable}
       successMessage={successMessage}
       apiEndpoint={apiEndpoint}
       total={total}

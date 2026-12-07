@@ -1,12 +1,7 @@
 import axios from "axios"
 
-const sendEmail = async (formElement) => {
-  try {
-  
-  } catch (e) {
-    console.error("Error sending email:", e)
-    throw e.message
-  }
+const sendEmail = async () => {
+  // Email path intentionally empty until a server-side sender is wired.
 }
 
 function validateEmail(email) {
@@ -74,14 +69,14 @@ export const handleFormSubmit = async (
   successMessage,
   apiEndpoint,
   book,
-  setForm,
+  setForm
 ) => {
   event.preventDefault()
 
   try {
     if (!formRef) {
       console.error("Form reference is not available.")
-      return
+      throw new Error("Form reference is not available.")
     }
 
     const errors = validateForm(form, allFields)
@@ -91,12 +86,11 @@ export const handleFormSubmit = async (
         "Nie wszystkie pola zostały prawidłowo wypełnione",
         "error"
       )
-      return
+      throw new Error("Validation failed")
     }
 
     const imageUrl = book?.image?.gatsbyImageData?.images?.fallback?.src || ""
 
-    // Przygotowanie danych
     const formWithAdditionalData = {
       ...form,
       setForm,
@@ -119,41 +113,33 @@ export const handleFormSubmit = async (
                 flat_number: "",
               },
             },
-      streetDelivery: form.delivery === "Adres dostawy" ? form.streetDelivery : "",
+      streetDelivery:
+        form.delivery === "Adres dostawy" ? form.streetDelivery : "",
       cityDelivery: form.delivery === "Adres dostawy" ? form.cityDelivery : "",
-      postcodeDelivery: form.delivery === "Adres dostawy" ? form.postcodeDelivery : "",
+      postcodeDelivery:
+        form.delivery === "Adres dostawy" ? form.postcodeDelivery : "",
     }
 
-    // console.log("Form data being sent:", formWithAdditionalData);
-  // console.log("Title book value:", formWithAdditionalData.title_book);
-
-    // Wysyłanie danych
-    const response = await axios.post(
-      apiEndpoint,
-      formWithAdditionalData,
-      {
-        headers: {
-          Authorization: `Bearer ${process.env.GATSBY_API_TOKEN}`,
-          'Content-Type': 'application/json',
-        },
-      }
-    );
-    // console.log("API Response:",  process.env.GATSBY_API_TOKEN);
-
-    // console.log('Wysyłane dane:', formWithAdditionalData);
-    
+    // No client Bearer token — Netlify functions attach API_TOKEN server-side.
+    const response = await axios.post(apiEndpoint, formWithAdditionalData, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
 
     if (response.status === 200) {
       showNotification(successMessage, "success")
       await sendEmail(formRef)
-    } else {
-      console.error("Błąd API:", response)
-      throw new Error("Formularz nie został wysłany")
+      return formWithAdditionalData
     }
-    // Zwracanie przetworzonych danych
-    return formWithAdditionalData
+
+    console.error("Błąd API:", response)
+    throw new Error("Formularz nie został wysłany")
   } catch (err) {
     console.error("Error during form submission:", err)
-    showNotification("Nie udało się wysłać formularza.", "error")
+    if (err.message !== "Validation failed") {
+      showNotification("Nie udało się wysłać formularza.", "error")
+    }
+    throw err
   }
 }

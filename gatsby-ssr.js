@@ -1,20 +1,9 @@
 import React from "react";
 
-export const onRenderBody = ({ setHtmlAttributes, setHeadComponents, setPostBodyComponents }) => {
+export const onRenderBody = ({ setHtmlAttributes, setPostBodyComponents }) => {
   setHtmlAttributes({ lang: `pl` });
 
-  setHeadComponents([
-    <link
-      key="inpost-geowidget-css"
-      rel="stylesheet"
-      href="https://geowidget.inpost.pl/inpost-geowidget.css"
-    />,
-    <script
-      key="inpost-geowidget-js"
-      src="https://geowidget.inpost.pl/inpost-geowidget.js"
-      defer
-    />,
-  ]);
+  // InPost GeoWidget loads on demand from ParcelLockerMap (order flow only).
 
   setPostBodyComponents([
     <script

@@ -54,20 +54,25 @@ module.exports = {
         path: `${__dirname}/src/assets/images`,
       },
     },
-    {
-      resolve: 'gatsby-plugin-playground',
-      options: {
-        disableNetlify: false,
-        // Możesz dostosować inne opcje w zależności od potrzeb
-      },
-    },
+    // GraphQL playground only in development — reduces prod attack surface.
+    ...(process.env.NODE_ENV === "production"
+      ? []
+      : [
+          {
+            resolve: "gatsby-plugin-playground",
+            options: {
+              disableNetlify: true,
+            },
+          },
+        ]),
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
       resolve: `gatsby-source-datocms`,
+      // Build-time only (Node). Prefer DATOCMS_API_TOKEN — never ship write tokens as GATSBY_*.
       options: {
-        apiToken: 
-          process.env.GATSBY_DATOCMS_API,
+        apiToken:
+          process.env.DATOCMS_API_TOKEN || process.env.GATSBY_DATOCMS_API,
       },
     },
     {

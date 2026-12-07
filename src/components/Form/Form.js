@@ -84,7 +84,7 @@ const Form = ({
       return
     }
     try {
-      // Wywołanie handleFormSubmit i uzyskanie przetworzonych danych
+      // Netlify submit-* functions handle CF + Airtable; only reset after success.
       const enrichedForm = await handleFormSubmit(
         e,
         formRef,
@@ -101,23 +101,29 @@ const Form = ({
         courseTitle
       )
 
-      // Jeśli zapis do Airtable jest wymagany i funkcja jest dostępna
-      if (isRegisterForm && typeof saveToAirtable === "function") {
-        try {
-          const records = await saveToAirtable(form)
-          // console.log("Zapisano dane w Airtable:", records)
-        } catch (err) {
-          console.log(err);
-          console.error("Błąd podczas zapisu do Airtable:", err)
-          showNotification("Nie udało się zapisać danych w Airtable", "error")
-        }
+      if (!enrichedForm) {
+        return
       }
+
+      // Optional legacy path only when a separate Airtable helper is still passed
+      // and the apiEndpoint is not already a consolidating Netlify submit function.
+      const endpointHandlesAirtable =
+        typeof apiEndpoint === "string" &&
+        /submit-(register|order|notification-book)/.test(apiEndpoint)
+
+      if (
+        isRegisterForm &&
+        typeof saveToAirtable === "function" &&
+        !endpointHandlesAirtable
+      ) {
+        await saveToAirtable(enrichedForm)
+      }
+
       setFormSubmitted(false)
       resetFormState()
     } catch (err) {
       console.error(err)
-      // Obsługa błędów, np. brak połączenia z serwerem
-      showNotification("Wystąpił błąd podczas wysyłania formularza", "error")
+      // handleFormSubmit already notifies; avoid duplicate toast on validation/API errors
     } finally {
       setIsSubmitting(false)
     }

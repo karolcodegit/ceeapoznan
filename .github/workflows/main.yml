@@ -39,16 +39,15 @@ jobs:
     - run: npm install
     - run: npm run build  # or gatsby build
       env:
+        # Build-time only (not inlined into browser unless prefixed with GATSBY_)
+        # Prefer DATOCMS_API_TOKEN secret when available; falls back to legacy name.
+        DATOCMS_API_TOKEN: ${{ secrets.DATOCMS_API_TOKEN }}
         GATSBY_DATOCMS_API: ${{ secrets.GATSBY_DATOCMS_API }}
-        GATSBY_AIRTABLE_ACCESS_TOKEN: ${{ secrets.GATSBY_AIRTABLE_ACCESS_TOKEN }}
-        GATSBY_AIRTABLE_BASE_ID: ${{ secrets.GATSBY_AIRTABLE_BASE_ID }}
-        GATSBY_AIRTABLE_TABLE_NAME: ${{ secrets.GATSBY_AIRTABLE_TABLE_NAME }}
-        GATSBY_AIRTABLE_TABLE_NAME_ORDER: ${{ secrets.GATSBY_AIRTABLE_TABLE_NAME_ORDER }}
+        DATOCMS_API_READONLY: ${{ secrets.DATOCMS_API_READONLY }}
+        # Intentionally public client config only — never inject Airtable/API write tokens here.
         GATSBY_SITE_URL: ${{ secrets.GATSBY_SITE_URL }}
         GATSBY_INPOST_API: ${{ secrets.GATSBY_INPOST_API }}
-        GATSBY_API_TOKEN: ${{ secrets.GATSBY_API_TOKEN }}
-        GATSBY_AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK: ${{ secrets.GATSBY_AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK }}
-        DATOCMS_API_READONLY: ${{ secrets.DATOCMS_API_READONLY }}
+        GATSBY_FORMS_API_BASE: ${{ secrets.GATSBY_FORMS_API_BASE }}
 
     - uses: actions/upload-artifact@v4
       with:

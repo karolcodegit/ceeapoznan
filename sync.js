@@ -18,7 +18,7 @@ async function getDatoCmsData() {
     },
     {
       headers: {
-        Authorization: `Bearer ${process.env.GATSBY_DATOCMS_API}`
+        Authorization: `Bearer ${process.env.DATOCMS_API_TOKEN || process.env.GATSBY_DATOCMS_API}`
       }
     }
   );
@@ -27,9 +27,16 @@ async function getDatoCmsData() {
 
 // Update Airtable records
 async function updateAirtableRecords(book) {
-  const response = await axios.get(`https://api.airtable.com/v0/${process.env.GATSBY_AIRTABLE_BASE_ID}/${process.env.GATSBY_AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK}`, {
+  const baseId = process.env.AIRTABLE_BASE_ID || process.env.GATSBY_AIRTABLE_BASE_ID;
+  const tableName =
+    process.env.AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK ||
+    process.env.GATSBY_AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK;
+  const airtableToken =
+    process.env.AIRTABLE_ACCESS_TOKEN || process.env.GATSBY_AIRTABLE_ACCESS_TOKEN;
+
+  const response = await axios.get(`https://api.airtable.com/v0/${baseId}/${tableName}`, {
     headers: {
-      Authorization: `Bearer ${process.env.GATSBY_AIRTABLE_ACCESS_TOKEN}`
+      Authorization: `Bearer ${airtableToken}`
     }
   });
 
@@ -38,7 +45,7 @@ async function updateAirtableRecords(book) {
   records.forEach(async (record) => {
     if (record.fields.title === book.title) {
       await axios.patch(
-        `https://api.airtable.com/v0/${process.env.GATSBY_AIRTABLE_BASE_ID}/${process.env.GATSBY_AIRTABLE_TABLE_NAME_NOTIFICATIONBOOK}/${record.id}`,
+        `https://api.airtable.com/v0/${baseId}/${tableName}/${record.id}`,
         {
           fields: {
             Available: 'Dostępny'
@@ -46,7 +53,7 @@ async function updateAirtableRecords(book) {
         },
         {
           headers: {
-            Authorization: `Bearer ${process.env.GATSBY_AIRTABLE_ACCESS_TOKEN}`
+            Authorization: `Bearer ${airtableToken}`
           }
         }
       );

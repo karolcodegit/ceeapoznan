@@ -9,8 +9,6 @@ import DeliveryModal from "../Modal/DeliveryModal"
 import { Tooltip } from "react-tooltip"
 import { slugify } from "../../../utils/slugify"
 import Form from "../Form/Form"
-import { saveAirableNotificationBook } from "../../../utils/airtable-notificationBook"
-
 const DeliveryInfo = ({ price, available, title, className }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isOrderBooksOpen, setIsOrderBooksOpen] = useState(false)
@@ -52,8 +50,7 @@ const DeliveryInfo = ({ price, available, title, className }) => {
     })
   }
   const successMessage = "Zamówienie zostało złożone"
-  const apiEndpoint =
-    "https://us-central1-ceea-poznan-426120.cloudfunctions.net/sengrid-notificationBook"
+  const apiEndpoint = `${(process.env.GATSBY_FORMS_API_BASE || "").replace(/\/$/, "")}/.netlify/functions/submit-notification-book`
 
     console.log("Dostępność książki (available):", available);
     
@@ -148,7 +145,6 @@ const DeliveryInfo = ({ price, available, title, className }) => {
                 formRef={formRef}
                 maxLength={2000}
                 isRegisterForm={true}
-                saveToAirtable={saveAirableNotificationBook}
                 successMessage={successMessage}
                 apiEndpoint={apiEndpoint}
                 noSpace

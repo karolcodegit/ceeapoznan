@@ -48,6 +48,7 @@ const courseDetails = ({ data }) => {
                 />
               </Paragraph>
 
+              {/* Hotel reservation keyword is intentionally public (ops decision). */}
               {course?.detailedInformationAboutTheCourse?.password && (
                 <Paragraph>
                   W celu rezerwacji pokoju (na hasło:{" "}

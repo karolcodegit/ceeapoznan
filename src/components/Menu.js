@@ -62,12 +62,12 @@ export const otherLinks = [
   // },
   {
     title: "Sitemap",
-    to: "/sitemap-index.xml/",
-    description: "Dowiedz się więcej o naszym uniwersytecie.",
+    to: "/sitemap-index.xml",
+    description: "Mapa strony CEEA.",
   },
   {
-    title: "Rejestracja",
-    to: "/*/rejestracja/",
-    description: "Dowiedz się więcej o naszym uniwersytecie.",
+    title: "Kursy",
+    to: "/kursy/",
+    description: "Rejestracja dostępna na stronach poszczególnych kursów.",
   },
 ]

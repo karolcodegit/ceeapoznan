@@ -2,7 +2,8 @@ import React from "react"
 import { css } from "@emotion/react"
 import styled from "@emotion/styled"
 import Markdown from "react-markdown"
-import rehypeRaw from "rehype-raw";
+import rehypeRaw from "rehype-raw"
+import rehypeSanitize from "rehype-sanitize"
 
 const markdownStyles = css`
   ol > li {
@@ -42,7 +43,7 @@ const StyledMarkdown = ({ children }) => (
   <MarkdownStyles>
     <Markdown
       className="dark:text-gray-200"
-      rehypePlugins={[rehypeRaw]}
+      rehypePlugins={[rehypeRaw, rehypeSanitize]}
       components={{
         a: ({ node, ...props }) => (
           <a {...props} target="_blank" rel="noopener noreferrer">
