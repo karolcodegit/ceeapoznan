@@ -100,9 +100,9 @@ const Header = () => {
                   key={link.title}
                   to={link.to}
                   partiallyActive={link.to !== "/"}
-                  activeClassName="!text-navyBlue dark:!text-navyBlue font-bold before:!opacity-100"
+                  activeClassName="font-bold before:!opacity-100"
                   className='h-full relative whitespace-nowrap flex-1 text-center px-1 xl:px-3 2xl:px-4 flex items-center font-semibold text-sm xl:text-base 2xl:text-lg justify-center
-                    before:absolute before:content-[""] before:inset-0
+                    before:absolute before:content-[""] before:left-0 before:right-0 before:top-[calc(50%+1.25em)] before:h-2.5 before:bottom-auto
                     before:bg-gradient-to-r before:from-vividTurquoise before:to-deepTurquoise
                     before:opacity-0 2xl:before:skew-x-40 xl:before:skew-x-30 md:before:skew-x-20 before:transition-all before:duration-300
                     hover:before:opacity-100 aria-[current=page]:before:opacity-100 before:-z-10

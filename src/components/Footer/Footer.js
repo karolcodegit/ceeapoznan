@@ -10,7 +10,7 @@ import {
   AcademicCapIcon,
   UserCircleIcon,
 } from "@heroicons/react/24/solid"
-import Logo from "../../assets/images/logo-header-color.png"
+import Logo from "../../assets/images/logo-header.png"
 import { menuLinks, przydatneLinki } from "../Menu"
 import CopyToClipboardWithNotification from "../CopyToClipboardWithNotification/CopyToClipboardWithNotification"
 import { slugify } from "../../utils/slugify"
