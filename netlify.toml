@@ -2,6 +2,19 @@
   command = "npm ci && gatsby build --no-uglify"
   publish = "public"
 
+
+# Security headers (Netlify is production hosting for this branch)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://geowidget.inpost.pl; script-src 'self' 'unsafe-inline' https://geowidget.inpost.pl https://cdn.voiceflow.com https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://panel.ceea.org.pl https://*.supabase.co https://geowidget.inpost.pl https://api.paczkomaty.pl https://general-runtime.voiceflow.com https://cdn.voiceflow.com https://www.google-analytics.com https://*.run.app https://us-central1-ceea-poznan-426120.cloudfunctions.net; frame-src https://cdn.voiceflow.com https://general-runtime.voiceflow.com; worker-src 'self' blob:"
+
+
 # SEO krok 2 — 301 legacy → wyłącznie https://ceea.org.pl
 # force=true: nadpisuje wygenerowane strony Gatsby (np. /home2/)
 

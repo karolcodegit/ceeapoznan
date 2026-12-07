@@ -204,12 +204,17 @@ module.exports = {
         path: `${__dirname}/src/assets/images`,
       },
     },
-    {
-      resolve: "gatsby-plugin-playground",
-      options: {
-        disableNetlify: false,
-      },
-    },
+    // GraphQL playground only in development — reduce production attack surface.
+    ...(process.env.NODE_ENV === "production"
+      ? []
+      : [
+          {
+            resolve: "gatsby-plugin-playground",
+            options: {
+              disableNetlify: true,
+            },
+          },
+        ]),
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {

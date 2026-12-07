@@ -1,31 +1,41 @@
-const axios = require("axios");
+const axios = require("axios")
+const { jsonResponse, requireDeploySecret } = require("./_shared")
 
-exports.handler = async function (event, context) {
-  const repository_dispatch = {
-    event_type: "build_and_deploy", // The type of repository_dispatch event
-  };
+exports.handler = async function (event) {
+  if (event.httpMethod !== "POST") {
+    return jsonResponse(405, { error: "Method not allowed" })
+  }
 
-  const github_token = process.env.TOKEN_GITHUB; // Your GitHub token
-  const repo = "karolcodegit/ceeapoznan"; // Your GitHub username and repository
+  const unauthorized = requireDeploySecret(event)
+  if (unauthorized) {
+    return unauthorized
+  }
 
-  const url = `https://api.github.com/repos/${repo}/dispatches`; // Updated URL for repository_dispatch
+  const github_token = process.env.TOKEN_GITHUB
+  if (!github_token) {
+    return jsonResponse(500, { error: "TOKEN_GITHUB is not configured" })
+  }
 
-  const headers = {
-    Authorization: `token ${github_token}`,
-    Accept: "application/vnd.github.v3+json",
-  };
+  const repo = "karolcodegit/ceeapoznan"
+  const url = `https://api.github.com/repos/${repo}/dispatches`
 
   try {
-    const response = await axios.post(url, repository_dispatch, {
-      headers: headers,
-    });
-    return { statusCode: 200, body: "Workflow dispatched successfully" };
+    await axios.post(
+      url,
+      { event_type: "build_and_deploy" },
+      {
+        headers: {
+          Authorization: `token ${github_token}`,
+          Accept: "application/vnd.github.v3+json",
+        },
+      }
+    )
+    return { statusCode: 200, body: "Workflow dispatched successfully" }
   } catch (error) {
-    console.error("Error details:", error.message);
-    console.error("Error stack:", error.stack);
+    console.error("Error details:", error.message)
     return {
       statusCode: 500,
       body: `Error dispatching workflow: ${error.message}`,
-    };
+    }
   }
-};
+}
