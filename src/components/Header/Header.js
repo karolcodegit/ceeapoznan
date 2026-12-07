@@ -100,14 +100,14 @@ const Header = () => {
                   key={link.title}
                   to={link.to}
                   partiallyActive={link.to !== "/"}
-                  activeClassName="font-bold before:!opacity-100"
+                  activeClassName="!text-white font-bold after:!opacity-100 after:!h-[3px]"
                   className='h-full relative whitespace-nowrap flex-1 text-center px-1 xl:px-3 2xl:px-4 flex items-center font-semibold text-sm xl:text-base 2xl:text-lg justify-center
-                    before:absolute before:content-[""] before:left-0 before:right-0 before:top-[calc(50%+1.25em)] before:h-2.5 before:bottom-auto
-                    before:bg-gradient-to-r before:from-vividTurquoise before:to-deepTurquoise
-                    before:opacity-0 2xl:before:skew-x-40 xl:before:skew-x-30 md:before:skew-x-20 before:transition-all before:duration-300
-                    hover:before:opacity-100 aria-[current=page]:before:opacity-100 before:-z-10
-                    hover:text-white hover:scale-[1.05] transition duration-300 ease-in-out
-                    dark:before:from-[#3fa7d6] dark:before:to-[#257ca3]'
+                    text-white/85 transition-colors duration-200 ease-out
+                    after:absolute after:content-[""] after:left-3 after:right-3 after:top-[calc(50%+0.7em+5px)] after:h-0.5 after:rounded-full
+                    after:bg-vividTurquoise after:opacity-0 after:transition-all after:duration-200 after:ease-out
+                    hover:text-white hover:after:opacity-45
+                    aria-[current=page]:text-white aria-[current=page]:after:opacity-100 aria-[current=page]:after:h-[3px]
+                    dark:after:bg-[#5EEAD4]'
                 >
                   {link.title}
                 </Link>
