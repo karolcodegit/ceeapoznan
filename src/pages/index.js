@@ -473,12 +473,14 @@ const IndexPage = ({ data }) => {
                 <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">
                   {booksCopy}
                 </p>
-                <Link
-                  to="/ksiazki/"
-                  className="mt-auto inline-flex self-start rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] pt-6"
-                >
-                  Przejdź do książek
-                </Link>
+                <div className="mt-auto pt-8">
+                  <Link
+                    to="/ksiazki/"
+                    className="inline-flex min-h-[48px] min-w-[12.25rem] items-center justify-center rounded-xl bg-[#0B1F3A] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_24px_-16px_rgba(11,31,58,0.85)] transition hover:bg-[#002C7C] hover:shadow-[0_14px_28px_-14px_rgba(0,44,124,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
+                  >
+                    Przejdź do książek
+                  </Link>
+                </div>
               </motion.div>
               <motion.div
                 className="flex h-full flex-col border-t border-slate-200 pt-10 text-left md:border-l md:border-t-0 md:pl-14 md:pt-0 dark:border-slate-700"
@@ -496,12 +498,14 @@ const IndexPage = ({ data }) => {
                   lekarzy. Pierwszy ośrodek CEEA w Polsce — ciągłość kształcenia
                   ustawicznego.
                 </p>
-                <Link
-                  to="/o-nas/"
-                  className="mt-auto inline-flex self-start rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] pt-6"
-                >
-                  Historia ośrodka
-                </Link>
+                <div className="mt-auto pt-8">
+                  <Link
+                    to="/o-nas/"
+                    className="inline-flex min-h-[48px] min-w-[12.25rem] items-center justify-center rounded-xl bg-[#0B1F3A] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_24px_-16px_rgba(11,31,58,0.85)] transition hover:bg-[#002C7C] hover:shadow-[0_14px_28px_-14px_rgba(0,44,124,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
+                  >
+                    Historia ośrodka
+                  </Link>
+                </div>
               </motion.div>
             </div>
           </div>
