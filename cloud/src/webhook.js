@@ -7,6 +7,7 @@ const emails = require("./email/templates");
 const { notify } = require("./notify");
 const { requireAdminKey } = require("./adminAuth");
 const { expectedCourseAmount, expectedBookAmount, providerPaymentMatches } = require("./pricing");
+const { ensurePanelShipment } = require("./ensurePanelShipment");
 
 const RANK = { canceled: 0, awaiting_transfer: 1, awaiting_payment: 1, paid: 2 };
 
@@ -107,6 +108,11 @@ async function applyPaymentStatus(orderNumber, tpayStatus, verification = {}) {
         body: `${orderNumber} – ${bookOrder.amount} zł`,
         link: "/ceea-poznan-admin/",
       }).catch(e => console.error("notify:", e.message));
+      // Fire-and-forget: panel creates InPost label. Non-2xx logged; do not roll back paid.
+      ensurePanelShipment({
+        orderId: bookOrder.id,
+        orderNumber: bookOrder.order_number || orderNumber,
+      }).catch(e => console.error("ensure-shipment:", e.message));
     }
   }
   return { ok: true, changed: false };

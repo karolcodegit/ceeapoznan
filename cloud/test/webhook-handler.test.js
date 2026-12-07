@@ -82,6 +82,7 @@ function stubCommonDeps({ paymentUpdates }) {
     paymentSuccess: () => ({}),
   });
   stubModule("notify", { notify: async () => {} });
+  stubModule("ensurePanelShipment", { ensurePanelShipment: async () => ({ ok: true }) });
   stubModule("pricing", {
     expectedCourseAmount: () => null,
     expectedBookAmount: () => null,
