@@ -284,10 +284,7 @@ const Footer = () => {
                 <span>
                   © 2023 – {new Date().getFullYear()}{" "}
                   <span className="font-semibold tracking-wide" aria-label="CEEA">
-                    <span className="text-[#7DD3FC]">C</span>
-                    <span className="text-[#38BDF8]">E</span>
-                    <span className="text-[#2DD4BF]">E</span>
-                    <span className="text-[#FACC86]">A</span>
+                    CEEA
                   </span>
                   . Wszelkie prawa zastrzeżone.
                 </span>

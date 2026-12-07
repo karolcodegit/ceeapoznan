@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react"
 import { Link } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
+import CeeaWordmark from "../../assets/images/logo-ceea-wordmark.png"
 
 const cld = (url, w) =>
   url && url.includes("res.cloudinary.com")
@@ -127,39 +128,27 @@ const HeroParallax = ({
         style={{ opacity: opacityFade }}
       >
         <motion.div
-          className="mb-7 flex gap-3.5 sm:mb-9 sm:gap-4"
-          style={{
-            y: yMid,
-            fontFamily: '"Syne", "Montserrat", system-ui, sans-serif',
-          }}
+          className="mb-7 flex min-w-0 flex-col items-start gap-3 sm:mb-9 sm:flex-row sm:items-center sm:gap-4"
+          style={{ y: yMid }}
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
           aria-label="CEEA – Ośrodek Poznański"
         >
+          <img
+            src={CeeaWordmark}
+            alt=""
+            aria-hidden="true"
+            className="h-8 w-auto object-contain sm:h-9 lg:h-10"
+          />
+          <span className="sr-only">CEEA</span>
           <span
-            className="mt-1 w-0.5 shrink-0 self-stretch rounded-full bg-gradient-to-b from-[#E8A317] via-[#7EC8EB]/55 to-transparent"
+            className="hidden h-8 w-px shrink-0 bg-white/25 sm:block lg:h-10"
             aria-hidden="true"
           />
-          <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
-            <span
-              className="text-[2.65rem] font-semibold leading-none tracking-[0.14em] sm:text-5xl lg:text-6xl xl:text-[4.1rem]"
-              aria-hidden="true"
-            >
-              <span className="text-[#7DD3FC]">C</span>
-              <span className="text-[#38BDF8]">E</span>
-              <span className="text-[#2DD4BF]">E</span>
-              <span className="text-[#FACC86]">A</span>
-            </span>
-            <span className="sr-only">CEEA</span>
-            <span
-              className="hidden h-8 w-px shrink-0 bg-white/25 sm:block lg:h-10"
-              aria-hidden="true"
-            />
-            <span className="text-[0.68rem] font-medium uppercase leading-relaxed tracking-[0.3em] text-[#B8D9EC]/90 sm:text-xs lg:text-[0.8rem] lg:tracking-[0.34em]">
-              Ośrodek Poznański
-            </span>
-          </div>
+          <span className="text-[0.68rem] font-medium uppercase leading-relaxed tracking-[0.3em] text-[#B8D9EC]/90 sm:text-xs lg:text-[0.8rem] lg:tracking-[0.34em]">
+            Ośrodek Poznański
+          </span>
         </motion.div>
 
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
