@@ -458,9 +458,9 @@ const IndexPage = ({ data }) => {
             >
               Dalej na stronie
             </motion.h2>
-            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+            <div className="mt-12 grid gap-10 md:grid-cols-2 md:items-stretch md:gap-14">
               <motion.div
-                className="text-left"
+                className="flex h-full flex-col text-left"
                 {...fadeUp}
                 transition={{ duration: 0.45, delay: 0.08 }}
               >
@@ -470,18 +470,18 @@ const IndexPage = ({ data }) => {
                 <h3 className="mt-2 text-2xl font-bold text-[#002C7C] dark:text-sky-300">
                   Książki i materiały z kursów
                 </h3>
-                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">
                   {booksCopy}
                 </p>
                 <Link
                   to="/ksiazki/"
-                  className="mt-6 inline-flex rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
+                  className="mt-auto inline-flex self-start rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] pt-6"
                 >
                   Przejdź do książek
                 </Link>
               </motion.div>
               <motion.div
-                className="border-t border-slate-200 pt-10 text-left md:border-l md:border-t-0 md:pl-14 md:pt-0 dark:border-slate-700"
+                className="flex h-full flex-col border-t border-slate-200 pt-10 text-left md:border-l md:border-t-0 md:pl-14 md:pt-0 dark:border-slate-700"
                 {...fadeUp}
                 transition={{ duration: 0.45, delay: 0.12 }}
               >
@@ -491,14 +491,14 @@ const IndexPage = ({ data }) => {
                 <h3 className="mt-2 text-2xl font-bold text-[#002C7C] dark:text-sky-300">
                   Historia ośrodka
                 </h3>
-                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">
                   Ośrodek Poznański CEEA od 1995 roku organizuje kursy dla
                   lekarzy. Pierwszy ośrodek CEEA w Polsce — ciągłość kształcenia
                   ustawicznego.
                 </p>
                 <Link
                   to="/o-nas/"
-                  className="mt-6 inline-flex rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
+                  className="mt-auto inline-flex self-start rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] pt-6"
                 >
                   Historia ośrodka
                 </Link>
