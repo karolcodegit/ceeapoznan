@@ -171,6 +171,7 @@ const CourseDetails = ({ course, company }) => {
                 </InfoCard>
               )}
 
+              {/* Hotel reservation keyword is intentionally public (ops decision). */}
               {courseInfo?.password && (
                 <InfoCard
                   icon={InformationCircleIcon}
