@@ -199,40 +199,38 @@ const IndexPage = ({ data }) => {
                       <h3 className="mb-4 min-h-[3rem] text-xl font-semibold text-[#002C7C] line-clamp-2 dark:text-sky-400">
                         {course.title}
                       </h3>
-                      <dl className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                        <div>
-                          <dt className="inline font-semibold text-[#0B1F3A] dark:text-sky-200">
-                            Numer:
-                          </dt>{" "}
-                          <dd className="inline">
-                            {course?.course_number ?? "Brak numeru"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-semibold text-[#0B1F3A] dark:text-sky-200">
-                            Data:
-                          </dt>{" "}
-                          <dd className="inline">
-                            {course?.date_label || "Data wkrótce"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-semibold text-[#0B1F3A] dark:text-sky-200">
-                            Język:
-                          </dt>{" "}
-                          <dd className="inline">
-                            {course?.language === "en" ? "EN" : "PL"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-semibold text-[#0B1F3A] dark:text-sky-200">
-                            Tryb:
-                          </dt>{" "}
-                          <dd className="inline">
-                            {course?.is_online ? "Online" : "Stacjonarny"}
-                          </dd>
-                        </div>
-                      </dl>
+                      <ul className="flex flex-wrap gap-2" aria-label="Szczegóły kursu">
+                        {[
+                          {
+                            label: "Numer",
+                            value: course?.course_number ?? "Brak numeru",
+                          },
+                          {
+                            label: "Data",
+                            value: course?.date_label || "Data wkrótce",
+                          },
+                          {
+                            label: "Język",
+                            value: course?.language === "en" ? "EN" : "PL",
+                          },
+                          {
+                            label: "Tryb",
+                            value: course?.is_online ? "Online" : "Stacjonarny",
+                          },
+                        ].map(item => (
+                          <li
+                            key={item.label}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#0C6478]/20 bg-[#0B1F3A]/[0.04] px-3 py-1.5 text-xs dark:border-sky-500/25 dark:bg-sky-950/40"
+                          >
+                            <span className="font-semibold uppercase tracking-wide text-[#0C6478] dark:text-teal-300">
+                              {item.label}
+                            </span>
+                            <span className="font-medium text-[#0B1F3A] dark:text-slate-100">
+                              {item.value}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </motion.article>
                 ))}
