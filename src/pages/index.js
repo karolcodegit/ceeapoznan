@@ -123,8 +123,12 @@ const IndexPage = ({ data }) => {
         </section>
 
         {/* Nadchodzące kursy */}
-        <section className="overflow-x-hidden bg-white py-16 sm:py-24 dark:bg-slate-900">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 text-center">
+        <section className="relative overflow-x-hidden bg-[linear-gradient(180deg,#f4f7fb_0%,#ffffff_42%,#ffffff_100%)] py-16 sm:py-24 dark:bg-none dark:bg-slate-900">
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(12,100,120,0.12),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(0,200,150,0.12),transparent_55%)]"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 text-center">
             <motion.h2
               className="mb-10 text-3xl font-bold text-[#0B1F3A] sm:mb-12 sm:text-4xl dark:text-sky-300"
               {...fadeUp}
@@ -141,14 +145,19 @@ const IndexPage = ({ data }) => {
                 {[0, 1, 2].map(i => (
                   <div
                     key={i}
-                    className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left dark:border-slate-700 dark:bg-slate-800"
+                    className="w-full overflow-hidden rounded-3xl border border-[#0B1F3A]/10 bg-[#0B1F3A]/[0.03] text-left dark:border-slate-700 dark:bg-slate-800"
                   >
-                    <div className="h-52 w-full animate-pulse bg-slate-200 dark:bg-slate-700 sm:h-56" />
-                    <div className="space-y-3 p-5 sm:p-6">
-                      <div className="h-6 w-4/5 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                      <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
-                      <div className="h-4 w-1/2 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
-                      <div className="h-4 w-3/5 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
+                    <div className="h-56 w-full animate-pulse bg-slate-200 dark:bg-slate-700 sm:h-64" />
+                    <div className="grid grid-cols-2 gap-px bg-slate-200/80 p-px dark:bg-slate-700">
+                      {[0, 1, 2, 3].map(cell => (
+                        <div
+                          key={cell}
+                          className="space-y-2 bg-white p-4 dark:bg-slate-800"
+                        >
+                          <div className="h-2.5 w-12 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                          <div className="h-4 w-20 animate-pulse rounded bg-slate-200/80 dark:bg-slate-700/80" />
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -172,68 +181,123 @@ const IndexPage = ({ data }) => {
                     : "md:grid-cols-2 lg:grid-cols-3"
                 }`}
               >
-                {futureCourses.map((course, i) => (
-                  <motion.article
-                    key={course.course_id}
-                    className="group w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left shadow-sm transition duration-300 dark:border-slate-700 dark:bg-slate-800 lg:hover:-translate-y-1 lg:hover:shadow-lg"
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                  >
-                    {course.image_url ? (
-                      <img
-                        src={cld(course.image_url, 600)}
-                        alt={course.title}
-                        className="h-52 w-full object-cover sm:h-56"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="flex h-52 w-full items-center justify-center bg-gradient-to-br from-[#0B1F3A] to-[#0077FF] sm:h-56">
-                        <span className="text-5xl font-bold text-white">
-                          {(course.title || "C").charAt(0)}
-                        </span>
-                      </div>
-                    )}
-                    <div className="p-5 sm:p-6">
-                      <h3 className="mb-4 min-h-[3rem] text-xl font-semibold text-[#002C7C] line-clamp-2 dark:text-sky-400">
-                        {course.title}
-                      </h3>
-                      <ul className="flex flex-wrap gap-2" aria-label="Szczegóły kursu">
-                        {[
-                          {
-                            label: "Numer",
-                            value: course?.course_number ?? "Brak numeru",
-                          },
-                          {
-                            label: "Data",
-                            value: course?.date_label || "Data wkrótce",
-                          },
-                          {
-                            label: "Język",
-                            value: course?.language === "en" ? "EN" : "PL",
-                          },
-                          {
-                            label: "Tryb",
-                            value: course?.is_online ? "Online" : "Stacjonarny",
-                          },
-                        ].map(item => (
-                          <li
-                            key={item.label}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#0C6478]/20 bg-[#0B1F3A]/[0.04] px-3 py-1.5 text-xs dark:border-sky-500/25 dark:bg-sky-950/40"
+                {futureCourses.map((course, i) => {
+                  const coursePath = `/kursy/${getYearFromDate(
+                    course.start_date || course.date_label
+                  )}/${slugify(course.title)}`
+                  const courseNo =
+                    course?.course_number != null
+                      ? String(course.course_number).padStart(2, "0")
+                      : "—"
+                  const meta = [
+                    {
+                      label: "Numer",
+                      value: course?.course_number ?? "Brak numeru",
+                    },
+                    {
+                      label: "Data",
+                      value: course?.date_label || "Data wkrótce",
+                    },
+                    {
+                      label: "Język",
+                      value: course?.language === "en" ? "EN" : "PL",
+                    },
+                    {
+                      label: "Tryb",
+                      value: course?.is_online ? "Online" : "Stacjonarny",
+                    },
+                  ]
+
+                  return (
+                    <motion.article
+                      key={course.course_id}
+                      className="group relative w-full overflow-hidden rounded-3xl border border-[#0B1F3A]/12 bg-[#0B1F3A] text-left shadow-[0_18px_50px_-28px_rgba(11,31,58,0.55)] transition-[border-color,box-shadow,transform] duration-500 dark:border-sky-500/20 dark:shadow-[0_18px_50px_-28px_rgba(0,0,0,0.65)] lg:hover:-translate-y-2 lg:hover:border-[#0C6478]/55 lg:hover:shadow-[0_28px_60px_-24px_rgba(12,100,120,0.55)]"
+                      initial={{ opacity: 0, y: 28 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{ duration: 0.5, delay: i * 0.1 }}
+                    >
+                      <Link
+                        to={coursePath}
+                        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
+                      >
+                        <div className="relative h-56 overflow-hidden sm:h-64">
+                          {course.image_url ? (
+                            <img
+                              src={cld(course.image_url, 800)}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-full w-full object-cover transition duration-700 ease-out will-change-transform group-hover:scale-[1.07]"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0B1F3A] via-[#0C6478] to-[#0077FF]">
+                              <span className="text-6xl font-bold text-white/90">
+                                {(course.title || "C").charAt(0)}
+                              </span>
+                            </div>
+                          )}
+                          <div
+                            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,58,0.15)_0%,rgba(11,31,58,0.35)_38%,rgba(11,31,58,0.92)_100%)]"
+                            aria-hidden="true"
+                          />
+                          <div
+                            className="absolute inset-y-0 left-0 w-1 origin-top scale-y-75 bg-[#00C896] transition duration-500 group-hover:scale-y-100"
+                            aria-hidden="true"
+                          />
+                          <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-6">
+                            <span className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#00C896] backdrop-blur-sm">
+                              CEEA
+                            </span>
+                            <span
+                              className="select-none text-5xl font-black leading-none tracking-tighter text-white/15 transition duration-500 group-hover:text-white/25 sm:text-6xl"
+                              aria-hidden="true"
+                            >
+                              {courseNo}
+                            </span>
+                          </div>
+                          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                            <h3 className="text-xl font-bold leading-snug text-white sm:text-2xl">
+                              {course.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <div className="bg-white dark:bg-slate-900">
+                          <dl
+                            className="grid grid-cols-2 divide-x divide-y divide-[#0B1F3A]/10 border-t border-[#0B1F3A]/10 dark:divide-slate-700 dark:border-slate-700"
+                            aria-label="Szczegóły kursu"
                           >
-                            <span className="font-semibold uppercase tracking-wide text-[#0C6478] dark:text-teal-300">
-                              {item.label}
+                            {meta.map(item => (
+                              <div
+                                key={item.label}
+                                className="px-4 py-3.5 sm:px-5 sm:py-4"
+                              >
+                                <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0C6478] dark:text-teal-300">
+                                  {item.label}
+                                </dt>
+                                <dd className="mt-1 text-sm font-semibold text-[#0B1F3A] dark:text-slate-100 sm:text-[15px]">
+                                  {item.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                          <div className="flex items-center justify-between border-t border-[#0B1F3A]/10 px-4 py-3.5 sm:px-5 dark:border-slate-700">
+                            <span className="text-sm font-semibold text-[#0C6478] dark:text-teal-300">
+                              Szczegóły kursu
                             </span>
-                            <span className="font-medium text-[#0B1F3A] dark:text-slate-100">
-                              {item.value}
+                            <span
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0C6478]/25 text-[#0C6478] transition duration-300 group-hover:translate-x-1 group-hover:border-[#0C6478] group-hover:bg-[#0C6478] group-hover:text-white dark:border-teal-400/40 dark:text-teal-300 dark:group-hover:bg-teal-400 dark:group-hover:text-slate-900"
+                              aria-hidden="true"
+                            >
+                              →
                             </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </motion.article>
-                ))}
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.article>
+                  )
+                })}
               </div>
             )}
           </div>
