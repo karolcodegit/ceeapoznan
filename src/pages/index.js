@@ -498,7 +498,7 @@ const IndexPage = ({ data }) => {
                 </p>
                 <Link
                   to="/o-nas/"
-                  className="mt-6 inline-flex text-sm font-semibold text-[#002C7C] underline-offset-4 transition hover:underline dark:text-sky-400"
+                  className="mt-6 inline-flex rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#002C7C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
                 >
                   Historia ośrodka
                 </Link>
