@@ -12,6 +12,7 @@
 const supabase = require("./supabase");
 const mailer = require("./mailer");
 const bookPayment = require("./email/templates/bookPayment");
+const { ensurePanelShipment } = require("./ensurePanelShipment");
 
 const ORGANIZER_EMAIL =
   process.env.ORGANIZER_EMAIL || process.env.SECRETARIAT_EMAIL || ""; // kopia do sekretariatu
@@ -70,6 +71,12 @@ exports.bookMarkPaidHandler = async (req, res) => {
       const orgMsg = bookPayment.organizerNotification(order);
       await sendMail({ to: ORGANIZER_EMAIL, ...orgMsg });
     }
+
+    // 5) Panel InPost ensure-shipment (idempotent). Fire-and-forget; paid stays.
+    ensurePanelShipment({
+      orderId: order.id,
+      orderNumber: order.order_number,
+    }).catch(e => console.error("ensure-shipment:", e.message));
 
     return res.json({ ok: true, alreadyPaid: false, order_number: order.order_number });
   } catch (err) {
