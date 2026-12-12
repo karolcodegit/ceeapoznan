@@ -319,7 +319,7 @@ const Footer = () => {
       </span>
     </div>
 
-    <div className="flex items-center gap-4 text-sm text-slate-100">
+    <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:justify-start sm:gap-4 text-sm text-slate-100">
   <span className="whitespace-nowrap font-medium">
     Projekt i wykonanie:
   </span>
@@ -329,14 +329,14 @@ const Footer = () => {
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Karol Znojkiewicz"
-    className="hover:scale-105 transition-all duration-300"
+    className="inline-flex items-center overflow-hidden hover:scale-105 transition-all duration-300 max-sm:h-[46px] max-sm:w-[96px] sm:overflow-visible"
   >
     <StaticImage
       src="../../assets/images/kz-horizontal.svg"
       alt="Karol Znojkiewicz"
       width={180}
       quality={100}
-      className="brightness-125 contrast-125"
+      className="brightness-125 contrast-125 max-sm:max-w-none max-sm:shrink-0"
     />
   </a>
 </div>
