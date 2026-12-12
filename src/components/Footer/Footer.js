@@ -279,49 +279,69 @@ const Footer = () => {
 
           {/* Bottom bar */}
           <div className="mt-12 pt-6 border-t border-white/15">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex flex-col sm:flex-row flex-wrap items-center sm:items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs text-slate-200/85">
-                <span>
-                  © 2023 – {new Date().getFullYear()}{" "}
-                  <span className="font-semibold tracking-wide" aria-label="CEEA">
-                    CEEA
-                  </span>
-                  . Wszelkie prawa zastrzeżone.
-                </span>
-                <span className="hidden sm:inline text-white/30">|</span>
-                <span className="flex gap-5">
-                  <Link to="/sitemap-0.xml" className="text-slate-100/90 hover:text-white transition-colors">
-                    Sitemap
-                  </Link>
-                  <span className="hidden sm:inline text-white/30">|</span>
-                  <Link to="/polityka-prywatnosci" className="text-slate-100/90 hover:text-white transition-colors">
-                    Polityka prywatności
-                  </Link>
-                  <span className="hidden sm:inline text-white/30">|</span>
-                  <Link to="/regulamin" className="text-slate-100/90 hover:text-white transition-colors">
-                    Regulamin
-                  </Link>
-                </span>
-              </div>
+  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className="flex flex-col sm:flex-row flex-wrap items-center sm:items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs text-slate-200/85">
+      <span>
+        © 2023 – {new Date().getFullYear()}{" "}
+        <span className="font-semibold tracking-wide" aria-label="CEEA">
+          CEEA
+        </span>
+        . Wszelkie prawa zastrzeżone.
+      </span>
 
-              <div className="flex items-center gap-2 text-xs text-slate-200/85">
-                <span className="whitespace-nowrap">Projekt i wykonanie:</span>
-                <a
-                  href="https://karolznojkiewicz.pl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:opacity-100 opacity-80 transition-opacity"
-                >
-                  <StaticImage
-                    alt="Karol Znojkiewicz"
-                    width={30}
-                    className="brightness-0 invert"
-                    src="../../assets/images/LogoKarolZnojkiewicz.svg"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
+      <span className="hidden sm:inline text-white/30">|</span>
+
+      <span className="flex gap-5">
+        <Link
+          to="/sitemap-0.xml"
+          className="text-slate-100/90 hover:text-white transition-colors"
+        >
+          Sitemap
+        </Link>
+
+        <span className="hidden sm:inline text-white/30">|</span>
+
+        <Link
+          to="/polityka-prywatnosci"
+          className="text-slate-100/90 hover:text-white transition-colors"
+        >
+          Polityka prywatności
+        </Link>
+
+        <span className="hidden sm:inline text-white/30">|</span>
+
+        <Link
+          to="/regulamin"
+          className="text-slate-100/90 hover:text-white transition-colors"
+        >
+          Regulamin
+        </Link>
+      </span>
+    </div>
+
+    <div className="flex items-center gap-4 text-sm text-slate-100">
+  <span className="whitespace-nowrap font-medium">
+    Projekt i wykonanie:
+  </span>
+
+  <a
+    href="https://karolznojkiewicz.pl"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Karol Znojkiewicz"
+    className="hover:scale-105 transition-all duration-300"
+  >
+    <StaticImage
+      src="../../assets/images/kz-horizontal.svg"
+      alt="Karol Znojkiewicz"
+      width={180}
+      quality={100}
+      className="brightness-125 contrast-125"
+    />
+  </a>
+</div>
+  </div>
+</div>
         </div>
       </div>
     </footer>
