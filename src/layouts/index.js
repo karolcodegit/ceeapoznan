@@ -14,8 +14,8 @@ import { SeasonalThemeProvider } from "../components/SeasonalTheme/SeasonalTheme
 import SeasonalOverlays from "../components/SeasonalTheme/SeasonalOverlays"
 import SeasonalPreviewSwitcher from "../components/SeasonalTheme/SeasonalPreviewSwitcher"
 import { menuLinks, otherLinks, przydatneLinki } from "../components/Menu"
-import { SunIcon, MoonIcon } from "@heroicons/react/24/outline"
 import Cart from "../components/Shop/Cart"
+import EdgeTools from "../components/EdgeTools/EdgeTools"
 
 const MainLayout = ({ children }) => {
   const [title, setTitle] = useState("")
@@ -94,30 +94,10 @@ const MainLayout = ({ children }) => {
                     }`}
                   >
                     <div className="flex flex-col items-end justify-end relative">
-                      <button
-                        onClick={toggleDarkMode}
-                        className="fixed top-40 right-3 sm:top-48 sm:right-4 md:top-60 md:right-6 bg-gradient-to-r from-custom-blue to-navyBlue hover:from-blue-600 hover:to-blue-800
-text-white font-medium
-p-3 sm:p-4
-rounded-full shadow-lg
-flex items-center justify-center
-z-50
-transition-all duration-300 transform hover:scale-105
-focus:ring-4 focus:ring-blue-300 focus:outline-none"
-                        aria-label="Toggle dark mode"
-                      >
-                        {darkMode ? (
-                          <SunIcon
-                            className="h-5 w-5 sm:h-6 sm:w-6"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <MoonIcon
-                            className="h-5 w-5 sm:h-6 sm:w-6"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
+                      <EdgeTools
+                        darkMode={darkMode}
+                        onToggleTheme={toggleDarkMode}
+                      />
                       <Cart />
                     </div>
                     {!isHomePage && !is404Page && <TopHeader />}
